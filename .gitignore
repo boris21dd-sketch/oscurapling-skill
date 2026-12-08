@@ -1,3 +1,11 @@
 __pycache__/
 *.pyc
 .DS_Store
+# ANTI-FUITE-CLE (garde Boris 08/12) — jamais dans le repo :
+*_deploy_key*
+*.pem
+*.ppk
+id_rsa*
+id_ed25519*
+ssh-config*
+oscurapling_deploy_key*
