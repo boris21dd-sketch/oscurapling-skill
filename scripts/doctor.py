@@ -123,6 +123,79 @@ def main() -> int:
         checks.append({"check": "dns_doh", "ok": False, "detail": str(ex)[:90],
                        "blocking": False})
 
+    # 7-8. v38 tier-68 : tier-6 camoufox + tier-9 patchright-headful (dégradation
+    # gracieuse ≠ bloquant — mais ABSENCE = code machine E_NEEDS_* à rapporter à
+    # l'agent, avec le how-to install. Un engine absent ≠ erreur : c'est un cap
+    # annoncé (leçon chrome_cdp).
+    # tier-6 camoufox
+    try:
+        import platform as _pf
+        from camoufox.async_api import AsyncCamoufox  # dep python présente ?
+        cam_ok, cam_detail = True, ""
+        try:
+            from camoufox.pkgman import installed_verstr
+            _v = installed_verstr()
+            # test de LANCEMENT réel (glm-5.4 : fichier présent ≠ launchable — glibc)
+            os.environ.setdefault("DISPLAY", os.environ.get("DISPLAY", ":99"))
+            from camoufox.sync_api import Camoufox
+            with Camoufox(headless=True, exclude_addons=["ublock"]) as _b:
+                pass
+            cam_detail = f"camoufox {_v} launch OK (tier-6 ready)"
+        except Exception as ex:
+            cam_ok = False
+            cam_detail = f"E_NEEDS_CAMOUFOX: {str(ex)[:120]}"
+            cam_detail += " | fix: HOME=$HOME python3 -m camoufox fetch" \
+                if "not found" in str(ex).lower() or "no such file" in str(ex).lower() \
+                or "fetch" in str(ex).lower() else ""
+        if not cam_ok and _pf.machine() not in ("aarch64", "armv7l", "x86_64"):
+            cam_detail += " | ARCH_UNSUPPORTED: " + _pf.machine()
+        checks.append({"check": "tier6_camoufox", "ok": cam_ok, "detail": cam_detail,
+                       "blocking": False, "error_code": None if cam_ok else "E_NEEDS_CAMOUFOX"})
+    except ImportError as ex:
+        checks.append({"check": "tier6_camoufox", "ok": False,
+                       "detail": f"E_NEEDS_CAMOUFOX: {str(ex)[:100]} — pip install camoufox[geoip] && HOME=$HOME python3 -m camoufox fetch",
+                       "blocking": False, "error_code": "E_NEEDS_CAMOUFOX"})
+
+    # tier-9 patchright headful + Xvfb
+    try:
+        from patchright.async_api import async_playwright  # dep présente ?
+        pr_ok, pr_detail = True, ""
+        try:
+            os.environ.setdefault("DISPLAY", os.environ.get("DISPLAY", ":99"))
+            from patchright.sync_api import sync_playwright as _s_pw
+            with _s_pw() as _p:
+                _exe = _p.chromium.executable_path
+                if not os.path.exists(_exe):
+                    raise RuntimeError(f"chromium binary absent: {_exe}")
+            # X display vivant ? (Xvfb :99 standard du NAS)
+            if not any(Path("/tmp/.X11-unix").glob(f"X{n}") for n in range(0, 10)):
+                raise RuntimeError("no X display (Xvfb :99 absent)")
+            pr_detail = "patchright chromium + X display OK (tier-9 ready)"
+        except Exception as ex:
+            pr_ok = False
+            pr_detail = f"E_NEEDS_PATCHRIGHT: {str(ex)[:120]} — pip install patchright && python3 -m patchright install chromium && Xvfb :99 -screen 0 1440x900x24"
+        checks.append({"check": "tier9_patchright", "ok": pr_ok, "detail": pr_detail,
+                       "blocking": False, "error_code": None if pr_ok else "E_NEEDS_PATCHRIGHT"})
+    except ImportError as ex:
+        checks.append({"check": "tier9_patchright", "ok": False,
+                       "detail": f"E_NEEDS_PATCHRIGHT: {str(ex)[:100]} — pip install patchright",
+                       "blocking": False, "error_code": "E_NEEDS_PATCHRIGHT"})
+
+    # 9. mémoire anti-bot (routing inversé tier-68) — présente ? lisible ?
+    try:
+        memp = ROOT / "config" / "memory.json"
+        if memp.is_file():
+            _m = json.loads(memp.read_text())
+            n_mem = sum(1 for k, v in (_m or {}).items() if isinstance(v, dict) and v.get("tier"))
+            checks.append({"check": "antibot_memory", "ok": True,
+                           "detail": f"{n_mem} domaine(s) avec tier mémorisé (routing inversé actif)"})
+        else:
+            checks.append({"check": "antibot_memory", "ok": True,
+                           "detail": "absente (vierge) — sera créée au premier run", "blocking": False})
+    except Exception as ex:
+        checks.append({"check": "antibot_memory", "ok": False, "detail": str(ex)[:90],
+                       "blocking": False})
+
     out = {"at": datetime.now(timezone.utc).isoformat(),
            "ready": all(c["ok"] for c in checks if c.get("blocking", True)),
            "checks": checks, "elapsed_ms": round((time.monotonic()-t0)*1000)}

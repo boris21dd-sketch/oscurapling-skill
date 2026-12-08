@@ -12,12 +12,14 @@ Usage:
   PYTHONPATH=oscurapling python scripts/scrape.py batch urls.txt --concurrency 8
 """
 from __future__ import annotations
+import asyncio
 import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VALID_ENGINES = {"json", "md", "js", "cf", "stealth", "auto", "auto-fast"}
+VALID_ENGINES = {"json", "md", "js", "cf", "stealth", "auto", "auto-fast",
+                 "tier68", "auto-t68"}
 
 
 def _setup_path() -> None:
@@ -54,6 +56,19 @@ def main(argv: list[str]) -> int:
             print(json.dumps({"ok": False, "error": f"E_UNKNOWN_ENGINE: {engine}",
                               "valid": sorted(VALID_ENGINES)}))
             return 1
+        # v38 tier-68: camoufox/patchright escalation with anti-bot memory routing
+        if engine in ("tier68", "auto-t68"):
+            import os as _os
+            _os.environ.setdefault("DISPLAY", ":99")
+            try:
+                from antibot_tiers import scrape_auto
+            except Exception as ex:
+                print(json.dumps({"ok": False, "error": f"E_TIER68_IMPORT: {ex}",
+                                  "hint": "scripts/antibot_tiers.py doit être dans le path"}))
+                return 1
+            r = asyncio.run(scrape_auto(url))
+            print(json.dumps(r, ensure_ascii=False, default=str))
+            return 0 if r.get("ok") else 1
         from opfetch import fetch
         from opsec import KillSwitchActive, SecurityViolation
         try:

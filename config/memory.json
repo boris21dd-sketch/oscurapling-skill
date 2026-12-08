@@ -1,0 +1,36 @@
+{
+ "_meta": {
+  "version": 2,
+  "created": "2026-12-08T18:26:19.257186+00:00",
+  "note": "domaine -> tier gagnant (routing inversé tier-68)"
+ },
+ "example.com": {
+  "tries": 5,
+  "misses": 4,
+  "updated": "2026-12-08T18:30:25.552080+00:00",
+  "tier": 1,
+  "last_size": 577,
+  "wins": 1,
+  "source": "auto",
+  "fast_ok": 1
+ },
+ "booking.com": {
+  "tries": 9,
+  "misses": 6,
+  "updated": "2026-12-08T18:30:41Z",
+  "tier": 2,
+  "last_size": 498350,
+  "wins": 3,
+  "source": "auto",
+  "fast_ok": 0
+ },
+ "leboncoin.fr": {
+  "tries": 2,
+  "misses": 1,
+  "updated": "2026-12-08T18:30:28.100284+00:00",
+  "tier": 6,
+  "last_size": 542122,
+  "wins": 1,
+  "source": "auto"
+ }
+}
