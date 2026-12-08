@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""scrape_v2.py — le runner QUORUM 4-LLM (consignes /mnt/nvme/tmp/kquorum_consignes.md, 2026-12-08)
+
+Câble les 3 recommandations du quorum SUR le routing v38 (antibot_tiers.py, qui reste
+la source de vérité T0-mémoire) SANS le modifier :
+
+  ARCHI (chef+mistralL4+hy4) — sauts court-circuités :
+    T0 mémoire-domaine (antibot_tiers.route_for_domain, l'existant) →
+    T1 httpx → TRI QUORUM (fast_tier_verdict : 403/429/503 + sniff 4 premiers Ko) →
+    T2 curl_cffi → même tri → SAUT DIRECT au tier lourd adapté (pas de T3-T5 brûlés) →
+    T6 camoufox-persistant / T9 patchright-headful (ordre dynamique par signaux).
+
+  PERF (VOTE n°1 des 3 LLM) — warm-browser-pool réutilisable + clearance store :
+    OSCURAPLING_WARM_POOL=1 → warm_pool.WarmBrowserPool (2 t9 + 1 t6, jamais tués,
+    réinjectés d'un site à l'autre, cookies post-challenge TTL 24 h par domaine).
+
+  STEALTH (consensus 3/4) — cohérence plateforme par domaine, déterministe :
+    fingerprint_coherence (locale/tz/écran/DPR alignés) — SANS spoofing actif
+    (dissent inkling enregistré et respecté).
+
+  httpx-first PRÉSERVÉ : un site normal = accept au T1 en ~0,4 s, JAMAIS de
+  navigateur lancé. La moyenne < 1,5 s/site visée par le quorum.
+
+Usage :
+  python scripts/scrape_v2.py URL [--json] [--no-memory] [--pool] [--stats]
+  OSCURAPLING_WARM_POOL=1 python scripts/scrape_v2.py https://g2.com/...
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import os
+import sys
+import time
+from pathlib import Path
+from typing import Optional
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+SCRAPINGV2_VERSION = "1.0.0 — intégration quorum-4-LLM 2026-12-08 (ARCHI+PERF+STEALTH)"
+
+import quorum_router as qr
+from antibot_tiers import (
+    err_needs_camoufox, err_needs_patchright, _check_patchright,
+    record_memory, sniff_headers_antibot, _norm_url,
+)
+
+FAST_TIMEOUT = float(os.environ.get("OSCURAPLING_FAST_TIMEOUT", "10"))
+CURL_TIMEOUT = float(os.environ.get("OSCURAPLING_CURL_TIMEOUT", "11"))
+
+
+async def _fetch_httpx(url: str, timeout: float):
+    """httpx-h2 (le fast-path inchangé) — retourne (status, size, body, headers, dt).
+    Le TRI est fait par quorum_router.fast_tier_verdict (pas le seuil 90 ko)."""
+    t0 = time.time()
+    try:
+        import httpx
+        async with httpx.AsyncClient(http2=True, timeout=timeout, follow_redirects=True,
+                                     headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                                              "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.7",
+                                              "Accept": "text/html,application/xhtml+xml"}) as cl:
+            r = await cl.get(_norm_url(url))
+            body = r.text
+            return r.status_code, len(r.content), body, dict(r.headers), time.time() - t0
+    except Exception:
+        return 0, 0, "", {}, time.time() - t0
+
+
+async def _fetch_curl(url: str, timeout: float):
+    """curl_cffi chrome-TLS (tier-2) → (status, size, body, headers, dt)."""
+    t0 = time.time()
+    try:
+        from curl_cffi import requests as creq
+        for imp in ("chrome131", "safari184"):
+            try:
+                r = await asyncio.wait_for(asyncio.to_thread(
+                    lambda i=imp: creq.get(_norm_url(url), impersonate=i,
+                                           headers={"Accept-Language": "fr-FR,fr;q=0.9"},
+                                           timeout=timeout)), timeout + 6)
+                body = r.text if hasattr(r, "text") else (r.content or b"").decode("utf-8", "ignore")
+                return r.status_code, len(r.content or b""), body, dict(r.headers or {}), time.time() - t0
+            except Exception:
+                continue
+    except Exception:
+        pass
+    return 0, 0, "", {}, time.time() - t0
+
+
+def _title_of(body: str) -> str:
+    import re
+    m = re.search(r"<title[^>]*>(.*?)</title>", (body or "")[:6000], re.S | re.I)
+    return (m.group(1).strip()[:120] if m else "")
+
+
+async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] = None,
+                    t6_timeout: float = 25.0, t9_timeout: float = 17.0) -> dict:
+    """L'échelle quorum complète. Retourne le contract machine + preuves quorum."""
+    pool_on = pool if pool is not None else (os.environ.get("OSCURAPLING_WARM_POOL", "0") == "1")
+    res = {"ok": False, "url": _norm_url(url), "url_final": _norm_url(url),
+           "status": 0, "engine_used": "", "tier_used": None, "order": [],
+           "order_dynamic_hint": "", "timing_ms": 0, "html_len": 0, "title": "",
+           "retries": 0, "cached": False, "error": "",
+           "quorum": {"version": SCRAPINGV2_VERSION,
+                      "signals": [], "verdicts": [], "pool": pool_on,
+                      "clearance_hit": False, "coherence": None, "warm": False}}
+    t0 = time.time()
+
+    # T0 — la mémoire décide d'abord (antibot_tiers, inchangé)
+    order = qr.order_v2(url)
+    res["order"] = order
+    if len(order) >= 2 and order[0] in (6, 9) and use_memory:
+        res["order_dynamic_hint"] = "T0 mémoire → départ dur (anti-bot connu)"
+
+    wp = None
+    heavy_used = 0
+    had_challenge = False
+
+    try:
+        for t in order:
+            if t in (1, 2):
+                status, size, body, headers, dt = (await (_fetch_httpx(url, FAST_TIMEOUT)
+                                                          if t == 1 else
+                                                          _fetch_curl(url, CURL_TIMEOUT)))
+                sig_hdr = sniff_headers_antibot(headers)
+                v_kind, v_tier = qr.fast_tier_verdict(status, size, body)
+                res["quorum"]["verdicts"].append(
+                    {"tier": t, "engine": "httpx-h2" if t == 1 else "curl_cffi",
+                     "status": status, "size": size, "verdict": v_kind,
+                     "jump_to": v_tier, "dt": round(dt, 2), "hdr_signal": sig_hdr})
+                if v_kind == "accept":
+                    title = _title_of(body)
+                    res.update({"ok": True, "status": status,
+                                "engine_used": "httpx-h2" if t == 1 else "curl_cffi",
+                                "tier_used": t, "html_len": size, "title": title,
+                                "timing_ms": round((time.time() - t0) * 1000, 1)})
+                    if use_memory:
+                        record_memory(url, t, size)
+                        qr.record_fast_outcome(url, True, size)
+                    qr.record_stat("fast_hit", url, time.time() - t0, True)
+                    return res
+                # signal → saut court-circuité (mistralL4 : "latence moyenne ÷ 3")
+                if sig_hdr:
+                    had_challenge = True
+                if body:
+                    from quorum_router import sniff_body_signal
+                    b_sig = sniff_body_signal(body)
+                    if b_sig:
+                        had_challenge = True
+                        res["quorum"]["signals"].append(b_sig)
+                        order = qr.escalate_order(order, b_sig)
+                        res["order"] = order
+                        res["order_dynamic_hint"] = (f"sniff corps '{b_sig}' → saut direct t{v_tier}")
+            elif t == 6:
+                if pool_on:
+                    from warm_pool import WarmBrowserPool
+                    wp = _WP[0] if _WP else None
+                    if wp is None:
+                        wp = WarmBrowserPool()
+                        _WP.append(wp)
+                    r6 = await wp.t6_fetch(url, timeout=t6_timeout)
+                    ok, size, title, err = r6["ok"], r6["size"], r6["title"], r6["err"]
+                    res["quorum"]["clearance_hit"] = r6.get("clearance_hit", False)
+                    res["quorum"]["warm"] = not r6.get("cold", True)
+                else:
+                    from antibot_tiers import CamoufoxTier6
+                    try:
+                        from camoufox.async_api import AsyncCamoufox  # noqa — dep check
+                    except Exception as ex:
+                        e = err_needs_camoufox(str(ex))
+                        e.update({"ok": False, "url": res["url"]})
+                        return e
+                    t6 = CamoufoxTier6()
+                    await t6.__aenter__()  # entry explicite (launch camoufox, profil persistant)
+                    ok, size, title, err, dt2 = await t6.fetch(url, timeout=t6_timeout)
+                    try:
+                        await t6.__aexit__(None, None, None)
+                    except Exception:
+                        pass
+                heavy_used = 6
+                if ok:
+                    res.update({"ok": True, "status": 200, "engine_used": "camoufox-t6",
+                                "tier_used": 6, "html_len": size, "title": title,
+                                "timing_ms": round((time.time() - t0) * 1000, 1)})
+                    if use_memory:
+                        qr.record_heavy_outcome(url, 6, True, had_challenge, size)
+                    qr.record_stat("heavy_hit", url, time.time() - t0, True)
+                    return res
+                res["error_t6"] = err
+            elif t == 9:
+                problem = _check_patchright()
+                if problem:
+                    e = err_needs_patchright(problem)
+                    e.update({"ok": False, "url": res["url"]})
+                    return e
+                if pool_on:
+                    from warm_pool import WarmBrowserPool
+                    wp = _WP[0] if _WP else None
+                    if wp is None:
+                        wp = WarmBrowserPool()
+                        _WP.append(wp)
+                    r9 = await wp.t9_fetch(url, timeout=t9_timeout)
+                    ok, size, title, err = r9["ok"], r9["size"], r9["title"], r9["err"]
+                    res["quorum"]["clearance_hit"] = bool(r9.get("clearance_hit"))
+                    res["quorum"]["warm"] = not r9.get("cold", True)
+                else:
+                    from antibot_tiers import PatchrightTier9
+                    t9 = PatchrightTier9()
+                    await t9._ensure()
+                    ok, size, title, err, dt2 = await t9.fetch(url)
+                    try:
+                        await t9.close()
+                    except Exception:
+                        pass
+                heavy_used = 9
+                if ok:
+                    res.update({"ok": True, "status": 200, "engine_used": "patchright-t9",
+                                "tier_used": 9, "html_len": size, "title": title,
+                                "timing_ms": round((time.time() - t0) * 1000, 1)})
+                    if use_memory:
+                        qr.record_heavy_outcome(url, 9, True, had_challenge, size)
+                    qr.record_stat("heavy_hit", url, time.time() - t0, True)
+                    return res
+                res["error_t9"] = err
+    finally:
+        if not res.get("engine_used"):
+            if use_memory:
+                qr.record_fast_outcome(url, False)
+                if heavy_used:
+                    qr.record_heavy_outcome(url, heavy_used, False, had_challenge)
+            res["error"] = (res.get("error_t9") or res.get("error_t6") or
+                            f"blocked_or_unreachable (order {res['order']})")
+            qr.record_stat("blocked", url, time.time() - t0, False)
+        res["timing_ms"] = round((time.time() - t0) * 1000, 1)
+        if wp is not None and not os.environ.get("OSCURAPLING_WARM_EXIT"):
+            try:
+                await wp.shutdown()
+            except Exception:
+                pass
+    return res
+
+
+_WP: list = []  # WarmBrowserPool du process (module-global, réutilisé entre fetchs)
+
+
+def _cli(argv):
+    if len(argv) < 2:
+        print(__doc__)
+        return 2
+    cmd = argv[1]
+    if cmd == "stats":
+        import json as _j
+        print(_j.dumps(qr.stats_summary(), indent=1))
+        return 0
+    if cmd.startswith("--") or cmd.startswith("http"):
+        url = cmd if not cmd.startswith("--") else (argv[2] if len(argv) > 2 else None)
+    else:
+        url = cmd
+    jflag = "--json" in argv
+    no_mem = "--no-memory" in argv
+    if not url:
+        print(json.dumps({"ok": False, "error": "E_USAGE: no url"}))
+        return 2
+    if "--pool" in argv:
+        os.environ["OSCURAPLING_WARM_POOL"] = "1"
+    import warnings
+    warnings.filterwarnings("ignore")
+    r = asyncio.run(scrape_v2(url, use_memory=not no_mem))
+    if jflag:
+        print(json.dumps(r, ensure_ascii=False, default=str))
+    else:
+        q = r.get("quorum", {})
+        print(f"{r['url']}  ok={r['ok']} tier={r.get('tier_used')} order={r.get('order')} "
+              f"len={r['html_len']} {r['timing_ms']}ms pool={'Y' if q.get('pool') else 'N'} "
+              f"title={r['title'][:40]!r} err={r.get('error', '')[:60]}")
+    return 0 if r.get("ok") else 1
+
+
+if __name__ == "__main__":
+    sys.exit(_cli(sys.argv))

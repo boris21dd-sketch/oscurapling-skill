@@ -1,10 +1,11 @@
 ---
 name: oscurapling
-description: Production web scraping through the oscurapling engine — deterministic multi-engine routing (httpx http2 persistent → curl_cffi Chrome-TLS → obscura CDP anti-bot with warm daemon pool → invisible-framework → scrapling-stealth → headless JS), SSRF-safe by default, with machine-readable error codes and a doctor command. Use this skill ALWAYS when the user asks to scrape, fetch, crawl, or extract web content — especially when sites return 403/bot-blocked pages, need JS rendering, batch fetching of many URLs, speed-critical scraping (median 93-221 ms per fetch), or resilient extraction with status/HTTP codes. Also use whenever a plain `curl` or simple HTTP request gets blocked by Cloudflare/anti-bot protection, or the user wants benchmarked scraping. Do NOT use for plain open REST/JSON APIs where a single `curl` suffices, or for fetching local/intranet files.
+description: Production web scraping through the oscurapling engine — deterministic multi-engine routing (httpx http2 persistent → curl_cffi Chrome-TLS → obscura CDP anti-bot with warm daemon pool → invisible-framework → scrapling-stealth → headless JS), SSRF-safe by default, with machine-readable error codes and a doctor command. v3.4 tier-68: hard-escalation tiers (camoufox-humanize-persistent tier-6 + patchright-headful-Xvfb tier-9), anti-bot memory routing inversion (known anti-bot domains start HARD, normal sites stay httpx-fast), error codes E_NEEDS_CAMOUFOX/E_NEEDS_PATCHRIGHT. Use this skill ALWAYS when the user asks to scrape, fetch, crawl, or extract web content — especially when sites return 403/bot-blocked pages, need JS rendering, batch fetching of many URLs, speed-critical scraping (median 93-221 ms per fetch), or resilient extraction with status/HTTP codes. Also use whenever a plain `curl` or simple HTTP request gets blocked by Cloudflare/anti-bot protection, or the user wants benchmarked scraping. Do NOT use for plain open REST/JSON APIs where a single `curl` suffices, or for fetching local/intranet files.
 license: MIT
 metadata:
-  version: "3.3.3"
+  version: "3.4.0-tier68"
   engine-pinned: v3.3.3
+  tier-68: "v38 (2026-12-08) — tiers 6/9 + inversion routing anti-bot + E_NEEDS_*"
   repository: https://github.com/boris21dd-sketch/oscurapling
   author: Bob (boris21dd-sketch)
   environment: local CLI via Claude Code / Agent SDK (executes real HTTP + optional Chrome CDP) — does NOT run on claude.ai web
@@ -32,8 +33,69 @@ The engine picks among **6 fetch engines by domain fingerprint** (learned + pers
 4. `invisible-fw` — Invisible-framework renderer (fingerprint-resistant).
 5. `scrapling-stealth` — Scrapling with stealth profile.
 6. `fp-js` — Headless JS with fingerprint worker.
+7. **`tier-6 camoufox`** (v3.4 tier-68) — **Camoufox Firefox-headless-stealth** (`humanize=True`, `persistent_context=True`, profil `~/.obcuraplingfull/sessions` persistant, reload ×2 si challenge) : le pattern qui a passé Booking/Leboncoin/G2 le 24-25/11.
+8. **`tier-9 patchright-headful`** (v3.4 tier-68) — **patchright chromium headful dans Xvfb :99** (`DISPLAY=:99`) : DataDome réserve ses challenges au headless — un chromium réel sur un X virtuel passe (g2.com : 1 002 994 o réels, le 25/11).
 
-Default route = `httpx → curl_cffi → obscura → invisible-fw → scrapling-stealth → fp-js` (domain bandit re-orders after learning).
+Default route = `httpx → curl_cffi → obscura → invisible-fw → scrapling-stealth → fp-js` (domain bandit re-order after learning).
+
+### v3.4 tier-68 — anti-bot memory routing inversion (v38, le cœur)
+
+Sur un domaine, l'ordre d'escalade n'est plus fixe : la **mémoire décide d'abord**
+(`scripts/antibot_tiers.py::route_for_domain` + `config/memory.json`) :
+
+|Cas|Ordre exécuté|Pourquoi|
+|---|---|---|
+|Site **normal**|`[1, 2, 6, 9]` — httpx-first|vitesse préservée (median 93 ms)|
+|Anti-bot **connu en mémoire** (le tier gagnant y est enregistré)|`[gagnant, ...reste]` — ex booking → `[9, 1, 2, 6]`|un site qui a cédé une fois ne résiste plus — 0 ms gaspillé sur httpx-mort|
+|Anti-bot **reconnu froid** (DataDome/kasada/perimeterx… sniff URL)|`[9, 6, 2, 1]`|patchright-headful direct (mesuré : 68 % seul)|
+|Anti-bot **Cloudflare-family** (cf-ray sniffé au vol)|`[6, 9, 2, 1]`|camoufox d'abord (Firefox moins flaggé), patchright en renfort|
+|httpx/curl_cffi **reçoivent des heads anti-bot** (sniff runtime)|re-ordre à chaud|L'inversion se déclenche aussi DYNAMIQUEMENT, pas seulement en mémoire|
+
+La mémoire est enregistrée automatiquement : chaque succès écrit
+`domaine → {tier, wins, tries, last_size, updated}` dans `config/memory.json`
+(par écriture atomique tmpfs-safe + lock + debounce 2 s pour les bancs).
+
+```bash
+python scripts/antibot_tiers.py fetch https://example.com --json   # fetch inversé-mémoire
+python scripts/antibot_tiers.py route booking.com                  # montre l'ordre choisi
+python scripts/antibot_tiers.py memory                             # dump mémoire
+# ou via scrape.py (l'API historique intact, le tier en plus) :
+PYTHONPATH=oscurapling python scripts/scrape.py fetch URL --engine tier68 --json
+```
+
+### v3.4.1 quorum-4-LLM — tri court-circuité + warm-pool + cohérence fingerprints (v38.1)
+
+Intégration des consignes du quorum 4-LLM (`kquorum_consignes.md`, 2026-12-08,
+consensus glm-5.4 + mistral-large-4 + hy4) sur le routing ci-dessus — détails,
+tableau verdict→implémentation→preuve et le dissent inkling dans
+`references/quorum-4llm-integration.md` :
+
+1. **Tri des tiers rapides** (`scripts/quorum_router.py::fast_tier_verdict`) :
+   un résultat httpx/curl_cffi est jugé sur les données BRUTES (status, corps des
+   4 premiers Ko, ≥ 300 o), PAS sur le seuil 90 000 o. `403/429/503` ou un
+   marqueur challenge ("just a moment", challenge-platform, datadome, px-captcha,
+   jsl, incapsula) = **saut direct** au tier lourd adapté (mistralL4 : "latence
+   moyenne ÷ 3") ; une page petite-saine = **accept** au fast-tier (example.com
+   577 o → accepté en 422 ms — le faux-échec v38 est corrigé).
+2. **Warm-browser-pool réutilisable** (`scripts/warm_pool.py`,
+   `OSCURAPLING_WARM_POOL=1`, VOTE #1 du quorum) : 2 slots patchright headful +
+   1 camoufox persistent LANCÉS UNE FOIS et réutilisés inter-sites (round-robin
+   least-uses), shutdown() explicite + atexit filet. Mesuré : booking ×2 = 781 Ko
+   puis 981 Ko avec **1 seul cold start**.
+3. **Clearance store** (`warm_pool.ClearanceStore`, TTL 24 h) : les cookies
+   post-challenge par domaine sont réinjectés en `storage_state` — un site qui a
+   cédé ne re-challenge plus (le sticky-memory des 3 LLM).
+4. **Cohérence fingerprints** (`scripts/fingerprint_coherence.py`) : locale /
+   timezone / écran / DPR / viewport déterministes PAR DOMAINE (seed SHA-256) et
+   alignés entre eux — la valeur clé est la cohérence inter-champs et
+   inter-reloads, PAS des valeurs imaginées ; PAS de spoof canvas/WebGL actif
+   (dissent inkling-2-small respecté).
+
+```bash
+python scripts/scrape_v2.py URL --json     # l'échelle quorum complète T0→T1→T2→T6→T9
+OSCURAPLING_WARM_POOL=1 python scripts/scrape_v2.py URL --json   # + pool réutilisable
+python scripts/scrape_v2.py stats          # p50/p95 de routing (hy4)
+```
 
 SSRF-safe by default: **DNS pinning** re-resolution at connect, redirect chain checked at each hop, `denylist` TLD gate (`.gouv.fr`, `.edu`, `.int` opt-in via `OSCURAPLING_CENSUS=1`), kill switch.
 
@@ -152,9 +214,24 @@ Exit codes and structured errors follow this table. The correct next action is E
 │ html empty                 │ returned empty DOM │ escalate to fp-js tier   │
 │ "engine unknown"           │ bad --engine value │ one of: json, md, js,    │
 │                            │                    │ cf, stealth, auto,       │
-│                            │                    │ auto-fast. NEVER invent. │
-└────────────────────────────┴────────────────────┴──────────────────────────┘
+│                            │                    │ auto-fast, tier68.       │
+│                            │                    │ NEVER invent.            │
+│ E_NEEDS_CAMOUFOX (exit 1)  │ tier-6 absent (no │ pip install 'camoufox[   │
+│  {tier: 6}                 │ pip module or no   │ geoip]' + HOME=$HOME     │
+│                            │ binary fetched)    │ python3 -m camoufox fetch│
+│ E_NEEDS_PATCHRIGHT (exit 1)│ tier-9 absent (no │ pip install patchright + │
+│  {tier: 9}                 │ pip module, binary,│ python3 -m patchright    │
+│                            │ or no X display)   │ install chromium + Xvfb  │
+│                            │                    │ :99 -screen 0 1440x900x24│
+│ E_TIER68_IMPORT            │ antibot_tiers.py   │ check scripts/ dir +     │
+│                            │ not importable     │ PYTHONPATH               │
+└────────────────────────────┴──────────────────────┴──────────────────────────┘
 ```
+
+The doctor (v3.4) pre-flights both tiers (`tier6_camoufox`, `tier9_patchright`)
+with a REAL launch test (a pip module present ≠ launchable — glibc/ARM64
+pitfall) and reports `error_code: E_NEEDS_*` + the install how-to on absence.
+Absence is a graceful cap (not blocking) — exactly like `chrome_cdp`.
 
 **Never** bypass the SSRF gate by fetching directly with `curl`/`httpx` after `E_GATE_SSRF` — that is a security violation, not a workaround. The gate's job is to be un-bypassable.
 
