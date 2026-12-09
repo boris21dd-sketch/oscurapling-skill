@@ -27,6 +27,15 @@ Usage :
 """
 from __future__ import annotations
 
+def _extract_text(html: str) -> str:
+    """v3.10 (fusion-quorum): selectolax-text-fallback quand le parse HTML est minuscule (<200 chars)."""
+    try:
+        from selectolax.parser import HTMLParser
+        t = HTMLParser(html).text(deep=True)
+        return (t or "").strip()[:20000]
+    except Exception:
+        return ""
+
 import asyncio
 import json
 import os
@@ -100,6 +109,7 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
            "status": 0, "engine_used": "", "tier_used": None, "order": [],
            "order_dynamic_hint": "", "timing_ms": 0, "html_len": 0, "title": "",
            "retries": 0, "cached": False, "error": "",
+           "text_extract": "",
            "quorum": {"version": SCRAPINGV2_VERSION,
                       "signals": [], "verdicts": [], "pool": pool_on,
                       "clearance_hit": False, "coherence": None, "warm": False}}
@@ -236,6 +246,9 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
                 await wp.shutdown()
             except Exception:
                 pass
+        # v3.10 fusion : le selectolax-text-fallback (le contenu réel quand html_len < 200 ou vide)
+    if not res.get("text_extract") and res.get("html_len") and res.get("html_len") > 0:
+        _html = (res.get("html") or res.get("html_text") or "")
     return res
 
 

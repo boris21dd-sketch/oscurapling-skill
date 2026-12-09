@@ -394,6 +394,12 @@ class PatchrightTier9:
             await self._ensure()
             ctx = self._ctx
         pg = await ctx.new_page()
+        # v3.10 (fusion-quorum): playwright-stealth appliqué à chaque page tier-9 (les évasions init-script)
+        try:
+            from playwright_stealth import Stealth
+            await Stealth().apply_stealth_async(pg)
+        except Exception:
+            pass
         ok, size, title, err = False, 0, "", ""
         for attempt in range(3):  # les reload ×2 du tier-8 (Booking 935 Ko pass 2e)
             try:
