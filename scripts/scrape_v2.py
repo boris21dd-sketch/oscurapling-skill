@@ -92,8 +92,38 @@ def _title_of(body: str) -> str:
     return (m.group(1).strip()[:120] if m else "")
 
 
+def _dns_alive(host: str, timeout: float = 3.0) -> bool:
+    """v3.12b : pre-check DNS+TCP — un host mort (NXDOMAIN OU TCP-refusé) saute en <3s (vs 35s)."""
+    import socket as _s
+    try:
+        import concurrent.futures as _cf
+        def _probe():
+            infos = _s.getaddrinfo(host, 443, proto=_s.IPPROTO_TCP)
+            af, st, proto, cn, sa = infos[0]
+            s = _s.socket(af, st, proto)
+            s.settimeout(timeout)
+            s.connect(sa[:2])
+            s.close()
+        with _cf.ThreadPoolExecutor(1) as _ex:
+            _ex.submit(_probe).result(timeout=timeout + 1.0)
+        return True
+    except Exception:
+        return False
+
+
 async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] = None,
                     t6_timeout: float = 25.0, t9_timeout: float = 17.0) -> dict:
+
+    # v3.12 : pre-DNS-check (hy4+mistral) — les NXDOMAIN sautes immediatement
+    try:
+        from urllib.parse import urlparse as _up
+        _h = _up(url if url.startswith("http") else "https://" + url).hostname or ""
+        if _h and not _dns_alive(_h, 2.0):
+            return {"ok": False, "url": url, "status": 0, "engine_used": "dns-dead",
+                    "tier_used": 0, "html_len": 0, "error": "E_DNS_DEAD: " + _h,
+                    "timing_ms": 0, "title": "", "quorum": {"signals": ["dns-dead"], "verdicts": []}}
+    except Exception:
+        pass
     """L'échelle quorum complète. Retourne le contract machine + preuves quorum."""
     pool_on = pool if pool is not None else (os.environ.get("OSCURAPLING_WARM_POOL", "0") == "1")
     res = {"ok": False, "url": _norm_url(url), "url_final": _norm_url(url),

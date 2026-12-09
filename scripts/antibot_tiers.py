@@ -306,14 +306,18 @@ class CamoufoxTier6:
         self.headless = headless
         self._cm = None
 
+    _swept_once = False  # v3.11b : le sweep UNE fois par process (pas chaque appel → cold-starts)
+
     async def __aenter__(self):
-        # v3.11 : pre-sweep — tuer les zombies qui tiennent le lock-profil (le root-cause des ?-crashs du banc)
-        try:
-            import subprocess as _sp
-            _sp.run(["pkill", "-9", "-f", "camoufox-bin"], capture_output=True, timeout=5)
-            import time as _t; _t.sleep(1.5)
-        except Exception:
-            pass
+        # v3.11 : pre-sweep — tuer les zombies qui tiennent le lock-profil (UNE FOIS par process)
+        if not CamoufoxTier6._swept_once:
+            try:
+                import subprocess as _sp
+                _sp.run(["pkill", "-9", "-f", "camoufox-bin"], capture_output=True, timeout=5)
+                import time as _t; _t.sleep(1.5)
+                CamoufoxTier6._swept_once = True
+            except Exception:
+                pass
         SESSIONS_DIR.mkdir(parents=True, exist_ok=True)
         from camoufox.async_api import AsyncCamoufox
         self._cm = AsyncCamoufox(
@@ -330,7 +334,7 @@ class CamoufoxTier6:
         # v3.11 : sweep des camoufox-bin orphelins (le graceful-close ne kill pas les content-proc → lock-profil au fetch suivant)
         try:
             import subprocess as _sp
-            _sp.run(["pkill", "-9", "-f", "camoufox-bin -contentproc"], capture_output=True, timeout=5)
+            # (le sweep __aexit__ retiré : les content-proc meurent avec le parent proprement)
         except Exception:
             pass
 
