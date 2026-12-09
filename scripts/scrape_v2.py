@@ -170,8 +170,12 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
                         e.update({"ok": False, "url": res["url"]})
                         return e
                     t6 = CamoufoxTier6()
-                    await t6.__aenter__()  # entry explicite (launch camoufox, profil persistant)
-                    ok, size, title, err, dt2 = await t6.fetch(url, timeout=t6_timeout)
+                    try:
+                        await t6.__aenter__()  # entry explicite (launch camoufox, profil persistant)
+                        ok, size, title, err, dt2 = await t6.fetch(url, timeout=t6_timeout)
+                    except Exception as _ex6:
+                        # v3.11 : crash-camoufox (lock-profil/launch-fail) → tomber au tier-9, jamais tuer le run
+                        ok, size, title, err = False, 0, "", "t6-crash: " + str(_ex6)[:80]
                     try:
                         await t6.__aexit__(None, None, None)
                     except Exception:

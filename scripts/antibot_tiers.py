@@ -307,6 +307,13 @@ class CamoufoxTier6:
         self._cm = None
 
     async def __aenter__(self):
+        # v3.11 : pre-sweep — tuer les zombies qui tiennent le lock-profil (le root-cause des ?-crashs du banc)
+        try:
+            import subprocess as _sp
+            _sp.run(["pkill", "-9", "-f", "camoufox-bin"], capture_output=True, timeout=5)
+            import time as _t; _t.sleep(1.5)
+        except Exception:
+            pass
         SESSIONS_DIR.mkdir(parents=True, exist_ok=True)
         from camoufox.async_api import AsyncCamoufox
         self._cm = AsyncCamoufox(
@@ -320,6 +327,12 @@ class CamoufoxTier6:
 
     async def __aexit__(self, *exc):
         self._cm and await self._cm.__aexit__(*exc)
+        # v3.11 : sweep des camoufox-bin orphelins (le graceful-close ne kill pas les content-proc → lock-profil au fetch suivant)
+        try:
+            import subprocess as _sp
+            _sp.run(["pkill", "-9", "-f", "camoufox-bin -contentproc"], capture_output=True, timeout=5)
+        except Exception:
+            pass
 
     async def fetch(self, url: str, timeout: float = 25.0, wait: float = 1.5,
                     max_reload: int = 2):

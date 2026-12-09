@@ -1,696 +1,602 @@
 {
  "_meta": {
   "version": 2,
-  "created": "2026-12-08T18:26:19.257186+00:00",
-  "note": "domaine -> tier gagnant (routing inversé tier-68)"
- },
- "example.com": {
-  "tries": 6,
-  "misses": 4,
-  "updated": "2026-12-08T19:30:27Z",
-  "tier": 1,
-  "last_size": 577,
-  "wins": 2,
-  "source": "auto",
-  "fast_ok": 2
- },
- "booking.com": {
-  "tries": 57,
-  "misses": 6,
-  "updated": "2026-12-09T03:02:29Z",
-  "tier": 2,
-  "last_size": 8859,
-  "wins": 51,
-  "source": "auto",
-  "fast_ok": 48
- },
- "leboncoin.fr": {
-  "tries": 5,
-  "misses": 4,
-  "updated": "2026-12-08T18:30:28.100284+00:00",
-  "tier": 6,
-  "last_size": 542122,
-  "wins": 1,
-  "source": "auto"
- },
- "bot.sannysoft.com": {
-  "tier": 1,
-  "last_size": 25144,
-  "wins": 1,
-  "tries": 1,
-  "source": "auto",
-  "updated": "2026-12-08T19:30:28Z",
-  "fast_ok": 1
- },
- "booking.be": {
-  "tries": 73,
-  "misses": 4,
-  "tier": 2,
-  "wins": 69,
-  "last_size": 8864,
-  "fast_ok": 67,
-  "updated": "2026-12-09T03:01:28Z",
-  "source": "auto"
- },
- "netflix.com": {
-  "tier": 1,
-  "last_size": 644699,
-  "wins": 40,
-  "tries": 40,
-  "source": "auto",
-  "updated": "2026-12-09T03:01:29Z",
-  "fast_ok": 40
- },
- "shopify.com": {
-  "tries": 25,
-  "misses": 2,
-  "tier": 2,
-  "wins": 23,
-  "last_size": 807700,
-  "fast_ok": 20,
-  "updated": "2026-12-09T03:01:28Z",
-  "source": "auto"
- },
- "delta.com": {
-  "tries": 94,
-  "misses": 43,
-  "tier": 6,
-  "wins": 51,
-  "last_size": 187884,
-  "fast_ok": 0,
-  "updated": "2026-12-09T03:01:01Z"
- },
- "teams.com": {
-  "tries": 15,
-  "misses": 15,
-  "updated": "2026-12-09T02:48:30Z"
- },
- "slack.com": {
-  "tries": 38,
-  "misses": 11,
-  "tier": 1,
-  "last_size": 258517,
-  "wins": 27,
-  "source": "auto",
-  "updated": "2026-12-09T03:02:02Z",
-  "fast_ok": 26
- },
- "linkedin.com": {
-  "tries": 35,
-  "misses": 15,
-  "tier": 6,
-  "wins": 20,
-  "last_size": 497980,
-  "fast_ok": 0,
-  "updated": "2026-12-09T02:49:30Z",
-  "heavy": true,
-  "source": "auto"
- },
- "wix.com": {
-  "tries": 69,
-  "misses": 17,
-  "tier": 2,
-  "wins": 52,
-  "last_size": 2591103,
-  "fast_ok": 0,
-  "updated": "2026-12-09T03:02:50Z",
-  "heavy": true,
-  "source": "auto"
- },
- "easyjet.com": {
-  "tier": 1,
-  "last_size": 4318969,
-  "wins": 49,
-  "tries": 49,
-  "source": "auto",
-  "updated": "2026-12-09T03:01:30Z",
-  "fast_ok": 48
- },
- "glassdoor.com": {
-  "tries": 63,
-  "misses": 19,
-  "tier": 2,
-  "wins": 44,
-  "last_size": 385770,
-  "fast_ok": 0,
-  "updated": "2026-12-09T02:54:08Z",
-  "heavy": true,
-  "source": "auto"
- },
- "fastly.com": {
-  "tier": 1,
-  "last_size": 138179,
-  "wins": 49,
-  "tries": 49,
-  "source": "auto",
-  "updated": "2026-12-09T03:01:32Z",
-  "fast_ok": 49
- },
- "immoweb.be": {
-  "tries": 93,
-  "misses": 13,
-  "tier": 6,
-  "wins": 80,
-  "last_size": 276416,
-  "fast_ok": 0,
-  "updated": "2026-12-09T03:01:06Z",
-  "source": "auto",
-  "heavy": true
- },
- "amazon.es": {
-  "tier": 1,
-  "last_size": 2007,
-  "wins": 45,
-  "tries": 57,
-  "source": "auto",
-  "updated": "2026-12-09T03:01:43Z",
-  "fast_ok": 45,
-  "misses": 12
- },
- "stripe.com": {
-  "tries": 64,
-  "misses": 20,
-  "tier": 2,
-  "wins": 44,
-  "last_size": 717315,
-  "fast_ok": 42,
-  "updated": "2026-12-09T03:01:57Z",
-  "source": "auto"
- },
- "cloudamp.com": {
-  "tier": 2,
-  "last_size": 14834,
-  "wins": 101,
-  "tries": 101,
-  "source": "auto",
-  "updated": "2026-12-09T03:02:31Z",
-  "fast_ok": 101
- },
- "discord.com": {
-  "tries": 70,
-  "misses": 37,
-  "tier": 1,
-  "last_size": 161185,
-  "wins": 33,
-  "source": "auto",
-  "updated": "2026-12-09T03:02:57Z",
-  "fast_ok": 32
- },
- "zoom.us": {
-  "tries": 34,
-  "misses": 16,
-  "tier": 6,
-  "wins": 18,
-  "last_size": 429657,
-  "fast_ok": 0,
-  "updated": "2026-12-09T02:58:00Z",
-  "source": "auto",
-  "heavy": true
- },
- "shein.com": {
-  "tries": 74,
-  "misses": 22,
-  "tier": 2,
-  "wins": 52,
-  "last_size": 2569798,
-  "fast_ok": 0,
-  "updated": "2026-12-09T03:00:16Z",
-  "heavy": true
- },
- "rightmove.co.uk": {
-  "tries": 32,
-  "misses": 4,
-  "tier": 1,
-  "wins": 28,
-  "last_size": 157879,
-  "fast_ok": 26,
-  "updated": "2026-12-09T03:01:57Z",
-  "source": "auto"
- },
- "indeed.com": {
-  "tries": 45,
-  "misses": 4,
-  "tier": 2,
-  "wins": 41,
-  "last_size": 224411,
-  "fast_ok": 39,
-  "updated": "2026-12-09T03:01:57Z",
-  "source": "auto"
- },
- "whatsapp.com": {
-  "tries": 20,
-  "misses": 14,
-  "tier": 6,
-  "wins": 6,
-  "last_size": 300088,
-  "fast_ok": 0,
-  "updated": "2026-12-09T02:51:35Z"
+  "created": "2026-12-09T18:00:29.563173+00:00"
  },
  "emirates.com": {
-  "tries": 47,
-  "misses": 15,
-  "tier": 2,
-  "wins": 32,
-  "last_size": 672245,
-  "fast_ok": 30,
-  "updated": "2026-12-09T03:03:13Z",
-  "source": "auto"
- },
- "kiwi.nz": {
-  "tries": 84,
-  "misses": 31,
-  "tier": 6,
-  "wins": 53,
-  "last_size": 185250,
-  "fast_ok": 0,
-  "updated": "2026-12-09T02:58:54Z"
- },
- "klm.com": {
-  "tries": 34,
-  "misses": 13,
-  "tier": 2,
-  "wins": 21,
-  "last_size": 489377,
-  "fast_ok": 19,
-  "updated": "2026-12-09T03:02:29Z",
-  "source": "auto"
- },
- "jetblue.com": {
-  "tries": 66,
-  "misses": 27,
-  "tier": 2,
-  "wins": 39,
-  "last_size": 707220,
-  "fast_ok": 2,
-  "updated": "2026-12-09T03:02:56Z",
-  "source": "auto"
- },
- "amazon.co.uk": {
-  "tries": 13,
-  "misses": 13
- },
- "ebay.de": {
-  "tries": 26,
+  "tries": 17,
   "misses": 16,
-  "tier": 2,
-  "wins": 10,
-  "last_size": 417806,
-  "fast_ok": 0,
-  "updated": "2026-12-09T02:55:21Z"
- },
- "cloudflare.com": {
-  "tier": 2,
-  "last_size": 445582,
-  "wins": 22,
-  "tries": 22,
-  "source": "auto",
-  "updated": "2026-12-09T03:02:29Z",
-  "fast_ok": 22
- },
- "reddit.com": {
-  "tier": 1,
-  "last_size": 8397,
-  "wins": 49,
-  "tries": 49,
-  "source": "auto",
-  "updated": "2026-12-09T03:02:30Z",
-  "fast_ok": 49
- },
- "ebay.fr": {
-  "tries": 63,
-  "misses": 29,
-  "tier": 2,
-  "wins": 34,
-  "last_size": 418732,
-  "fast_ok": 0,
-  "updated": "2026-12-09T02:41:55Z"
- },
- "americanairlines.us": {
-  "tries": 22,
-  "misses": 14,
   "tier": 6,
-  "wins": 8,
-  "last_size": 237236,
+  "wins": 1,
+  "last_size": 675995,
   "fast_ok": 0,
-  "updated": "2026-12-09T03:02:55Z"
+  "updated": "2026-12-09T18:21:26Z"
+ },
+ "temu.com": {
+  "tier": 1,
+  "last_size": 2889,
+  "wins": 23,
+  "tries": 23,
+  "source": "auto",
+  "updated": "2026-12-09T18:40:46Z",
+  "fast_ok": 23
  },
  "instagram.com": {
   "tier": 1,
-  "last_size": 621590,
-  "wins": 36,
-  "tries": 36,
+  "last_size": 624234,
+  "wins": 22,
+  "tries": 22,
   "source": "auto",
-  "updated": "2026-12-09T03:02:30Z",
-  "fast_ok": 36
+  "updated": "2026-12-09T18:40:48Z",
+  "fast_ok": 22
  },
- "laredoute.fr": {
-  "tries": 113,
-  "misses": 37,
+ "netflix.com": {
+  "tier": 1,
+  "last_size": 23461,
+  "wins": 22,
+  "tries": 22,
+  "source": "auto",
+  "updated": "2026-12-09T18:40:48Z",
+  "fast_ok": 22
+ },
+ "cloudamp.com": {
+  "tier": 2,
+  "last_size": 14598,
+  "wins": 33,
+  "tries": 33,
+  "source": "auto",
+  "updated": "2026-12-09T18:40:47Z",
+  "fast_ok": 33
+ },
+ "zillow.com": {
+  "tier": 1,
+  "last_size": 656238,
+  "wins": 12,
+  "tries": 13,
+  "source": "auto",
+  "updated": "2026-12-09T18:40:49Z",
+  "fast_ok": 12,
+  "misses": 1
+ },
+ "lufthansa.com": {
+  "tries": 7,
+  "misses": 7
+ },
+ "linkedin.com": {
+  "tries": 21,
+  "misses": 20,
   "tier": 6,
-  "wins": 76,
-  "last_size": 269873,
-  "heavy": true,
+  "wins": 1,
+  "last_size": 497971,
   "fast_ok": 0,
-  "updated": "2026-12-09T03:01:21Z",
-  "source": "auto"
+  "updated": "2026-12-09T18:29:42Z"
  },
- "fnac.com": {
-  "tries": 15,
-  "misses": 12,
+ "cloudflare-dns.com": {
+  "tries": 11,
+  "misses": 10,
+  "tier": 1,
+  "last_size": 229418,
+  "wins": 1,
+  "source": "auto",
+  "updated": "2026-12-09T18:06:27Z",
+  "fast_ok": 1
+ },
+ "shein.com": {
+  "tries": 19,
+  "misses": 18,
+  "tier": 6,
+  "wins": 1,
+  "last_size": 2549242,
+  "fast_ok": 0,
+  "updated": "2026-12-09T18:35:34Z"
+ },
+ "immoweb.be": {
+  "tries": 27,
+  "misses": 24,
   "tier": 6,
   "wins": 3,
-  "last_size": 538048,
+  "last_size": 276492,
   "fast_ok": 0,
-  "updated": "2026-12-08T21:21:45Z",
+  "updated": "2026-12-09T18:39:29Z",
+  "heavy": true
+ },
+ "delta.com": {
+  "tries": 37,
+  "misses": 34,
+  "tier": 6,
+  "wins": 3,
+  "last_size": 187878,
+  "fast_ok": 0,
+  "updated": "2026-12-09T18:09:05Z"
+ },
+ "cloudfront.net": {
+  "tries": 15,
+  "misses": 9,
+  "tier": 6,
+  "wins": 6,
+  "last_size": 185315,
+  "fast_ok": 0,
+  "updated": "2026-12-09T18:40:43Z"
+ },
+ "laredoute.fr": {
+  "tries": 31,
+  "misses": 24,
+  "tier": 6,
+  "wins": 7,
+  "last_size": 183790,
+  "heavy": true,
+  "fast_ok": 0,
+  "updated": "2026-12-09T18:31:47Z"
+ },
+ "kiwi.nz": {
+  "tries": 30,
+  "misses": 25,
+  "tier": 6,
+  "wins": 5,
+  "last_size": 185254,
+  "fast_ok": 0,
+  "updated": "2026-12-09T18:41:09Z"
+ },
+ "capterra.com": {
+  "tries": 11,
+  "tier": 2,
+  "wins": 4,
+  "last_size": 951294,
+  "fast_ok": 0,
+  "updated": "2026-12-09T18:25:30Z",
+  "misses": 7,
+  "heavy": true
+ },
+ "aliexpress.com": {
+  "tries": 7,
+  "misses": 7
+ },
+ "ebay.fr": {
+  "tries": 17,
+  "misses": 16,
+  "tier": 6,
+  "wins": 1,
+  "last_size": 392136,
+  "fast_ok": 0,
+  "updated": "2026-12-09T18:40:21Z"
+ },
+ "glassdoor.com": {
+  "tries": 25,
+  "misses": 19,
+  "tier": 2,
+  "wins": 6,
+  "last_size": 386516,
+  "fast_ok": 0,
+  "updated": "2026-12-09T18:36:36Z",
+  "heavy": true
+ },
+ "outlook.com": {
+  "tries": 18,
+  "tier": 6,
+  "wins": 4,
+  "last_size": 185168,
+  "fast_ok": 0,
+  "updated": "2026-12-09T18:25:46Z",
+  "misses": 14
+ },
+ "wix.com": {
+  "tries": 20,
+  "tier": 2,
+  "wins": 11,
+  "last_size": 2633809,
+  "fast_ok": 0,
+  "updated": "2026-12-09T18:40:08Z",
+  "misses": 9,
+  "source": "auto",
+  "heavy": true
+ },
+ "fnac.com": {
+  "tries": 10,
+  "tier": 9,
+  "wins": 2,
+  "last_size": 645245,
+  "fast_ok": 0,
+  "updated": "2026-12-09T18:42:26Z",
+  "misses": 8,
   "heavy": true
  },
  "amazon.fr": {
   "tier": 1,
   "last_size": 2007,
-  "wins": 21,
-  "tries": 21,
+  "wins": 11,
+  "tries": 11,
   "source": "auto",
-  "updated": "2026-12-09T03:02:44Z",
-  "fast_ok": 21
+  "updated": "2026-12-09T18:39:58Z",
+  "fast_ok": 11
+ },
+ "rightmove.co.uk": {
+  "tries": 10,
+  "tier": 1,
+  "wins": 8,
+  "last_size": 157879,
+  "fast_ok": 6,
+  "updated": "2026-12-09T18:39:47Z",
+  "misses": 2,
+  "source": "auto"
  },
  "yahoo.com": {
   "tier": 1,
-  "last_size": 496741,
-  "wins": 65,
-  "tries": 65,
+  "last_size": 500362,
+  "wins": 25,
+  "tries": 25,
   "source": "auto",
-  "updated": "2026-12-09T03:03:13Z",
-  "fast_ok": 65
+  "updated": "2026-12-09T18:40:40Z",
+  "fast_ok": 25
  },
  "zendesk.com": {
   "tier": 1,
-  "last_size": 649405,
-  "wins": 7,
-  "tries": 7,
+  "last_size": 649363,
+  "wins": 2,
+  "tries": 2,
   "source": "auto",
-  "updated": "2026-12-09T02:53:28Z",
-  "fast_ok": 7
+  "updated": "2026-12-09T18:34:03Z",
+  "fast_ok": 2
  },
  "united.com": {
   "tier": 1,
-  "last_size": 98287,
-  "wins": 8,
-  "tries": 8,
+  "last_size": 98285,
+  "wins": 1,
+  "tries": 1,
   "source": "auto",
-  "updated": "2026-12-09T02:53:29Z",
-  "fast_ok": 8
- },
- "etsy.com": {
-  "tries": 35,
-  "misses": 15,
-  "tier": 6,
-  "wins": 20,
-  "last_size": 240245,
-  "fast_ok": 0,
-  "updated": "2026-12-09T02:59:01Z",
-  "heavy": true,
-  "source": "auto"
+  "updated": "2026-12-09T18:02:25Z",
+  "fast_ok": 1
  },
  "trustpilot.com": {
-  "tries": 39,
-  "misses": 13,
+  "tries": 11,
   "tier": 2,
-  "wins": 26,
-  "last_size": 385588,
+  "wins": 3,
+  "last_size": 393219,
   "fast_ok": 0,
-  "updated": "2026-12-09T02:53:50Z"
+  "updated": "2026-12-09T18:27:44Z",
+  "misses": 8
  },
  "twitter.com": {
   "tier": 1,
   "last_size": 48868,
-  "wins": 8,
-  "tries": 8,
+  "wins": 1,
+  "tries": 1,
   "source": "auto",
-  "updated": "2026-12-09T02:53:51Z",
-  "fast_ok": 8
+  "updated": "2026-12-09T18:03:22Z",
+  "fast_ok": 1
  },
- "akamai.com": {
-  "tries": 6,
-  "misses": 4,
+ "easyjet.com": {
+  "tier": 1,
+  "last_size": 4323157,
+  "wins": 11,
+  "tries": 11,
+  "source": "auto",
+  "updated": "2026-12-09T18:39:42Z",
+  "fast_ok": 11
+ },
+ "booking.com": {
+  "tries": 17,
+  "misses": 8,
   "tier": 2,
-  "wins": 2,
-  "last_size": 383306,
+  "wins": 9,
+  "last_size": 8859,
+  "fast_ok": 7,
+  "updated": "2026-12-09T18:39:54Z",
+  "source": "auto"
+ },
+ "shopify.com": {
+  "tries": 9,
+  "misses": 6,
+  "tier": 2,
+  "wins": 3,
+  "last_size": 807700,
+  "fast_ok": 1,
+  "updated": "2026-12-09T18:39:41Z",
+  "source": "auto"
+ },
+ "fastly.com": {
+  "tier": 1,
+  "last_size": 138179,
+  "wins": 10,
+  "tries": 10,
+  "source": "auto",
+  "updated": "2026-12-09T18:36:47Z",
+  "fast_ok": 9
+ },
+ "amazon.es": {
+  "tier": 1,
+  "last_size": 2007,
+  "wins": 10,
+  "tries": 18,
+  "source": "auto",
+  "updated": "2026-12-09T18:39:44Z",
+  "fast_ok": 10,
+  "misses": 8
+ },
+ "stripe.com": {
+  "tries": 21,
+  "misses": 20,
+  "tier": 6,
+  "wins": 1,
+  "last_size": 720308,
   "fast_ok": 0,
-  "updated": "2026-12-09T02:56:12Z"
+  "updated": "2026-12-09T18:26:15Z"
+ },
+ "zoom.us": {
+  "tries": 16,
+  "misses": 12,
+  "tier": 1,
+  "wins": 4,
+  "last_size": 280335,
+  "fast_ok": 3,
+  "updated": "2026-12-09T18:40:23Z",
+  "source": "auto"
+ },
+ "slack.com": {
+  "tier": 2,
+  "last_size": 258594,
+  "wins": 10,
+  "tries": 18,
+  "source": "auto",
+  "updated": "2026-12-09T18:39:52Z",
+  "fast_ok": 10,
+  "misses": 8
+ },
+ "whatsapp.com": {
+  "tries": 7,
+  "misses": 7
+ },
+ "cloudflare.com": {
+  "tier": 2,
+  "last_size": 446917,
+  "wins": 10,
+  "tries": 10,
+  "source": "auto",
+  "updated": "2026-12-09T18:39:53Z",
+  "fast_ok": 10
+ },
+ "reddit.com": {
+  "tier": 1,
+  "last_size": 8397,
+  "wins": 12,
+  "tries": 12,
+  "source": "auto",
+  "updated": "2026-12-09T18:39:53Z",
+  "fast_ok": 12
+ },
+ "indeed.com": {
+  "tries": 10,
+  "misses": 10
+ },
+ "klm.com": {
+  "tries": 18,
+  "misses": 18
+ },
+ "jetblue.com": {
+  "tries": 31,
+  "misses": 30,
+  "tier": 6,
+  "wins": 1,
+  "last_size": 119424,
+  "fast_ok": 0,
+  "updated": "2026-12-09T18:13:37Z"
+ },
+ "amazon.co.uk": {
+  "tries": 7,
+  "misses": 7
+ },
+ "ebay.de": {
+  "tries": 7,
+  "misses": 6,
+  "tier": 6,
+  "wins": 1,
+  "last_size": 515628,
+  "fast_ok": 0,
+  "updated": "2026-12-09T18:07:57Z"
+ },
+ "discord.com": {
+  "tries": 43,
+  "misses": 22,
+  "tier": 1,
+  "last_size": 161894,
+  "wins": 21,
+  "source": "auto",
+  "updated": "2026-12-09T18:40:23Z",
+  "fast_ok": 21
+ },
+ "americanairlines.us": {
+  "tries": 9,
+  "misses": 9
  },
  "expedia.com": {
-  "tries": 25,
-  "misses": 3,
-  "tier": 2,
-  "wins": 22,
-  "last_size": 638420,
-  "fast_ok": 0,
-  "updated": "2026-12-09T02:54:19Z"
- },
- "zillow.com": {
-  "tries": 37,
-  "misses": 3,
-  "tier": 2,
-  "last_size": 657664,
-  "wins": 34,
-  "source": "auto",
-  "updated": "2026-12-09T03:00:30Z",
-  "fast_ok": 3
+  "tries": 1,
+  "misses": 1
  },
  "realtor.com": {
   "tier": 1,
   "last_size": 47352,
-  "wins": 6,
-  "tries": 6,
+  "wins": 1,
+  "tries": 1,
   "source": "auto",
-  "updated": "2026-12-09T02:54:19Z",
-  "fast_ok": 6
+  "updated": "2026-12-09T18:04:50Z",
+  "fast_ok": 1
  },
  "darty.com": {
-  "tries": 30,
-  "misses": 3,
-  "tier": 6,
-  "wins": 27,
-  "last_size": 185878,
-  "fast_ok": 0,
-  "updated": "2026-12-09T02:55:30Z",
-  "source": "auto",
-  "heavy": true
- },
- "snapchat.com": {
-  "tries": 3,
-  "misses": 3
- },
- "britishairways.com": {
-  "tier": 2,
-  "last_size": 13878,
-  "wins": 25,
-  "tries": 25,
-  "source": "auto",
-  "updated": "2026-12-09T02:54:28Z",
-  "fast_ok": 25
- },
- "cloudfront.net": {
-  "tries": 46,
-  "misses": 23,
-  "tier": 6,
-  "wins": 23,
-  "last_size": 185303,
-  "fast_ok": 0,
-  "updated": "2026-12-09T03:01:17Z"
- },
- "cloudflare-dns.com": {
-  "tier": 1,
-  "last_size": 229418,
-  "wins": 5,
-  "tries": 17,
-  "source": "auto",
-  "updated": "2026-12-09T02:54:37Z",
-  "fast_ok": 5,
-  "misses": 12
- },
- "ryanair.com": {
-  "tries": 25,
+  "tries": 2,
   "misses": 1,
-  "tier": 2,
-  "wins": 24,
-  "last_size": 4743,
-  "fast_ok": 22,
-  "updated": "2026-12-09T02:54:37Z",
-  "source": "auto"
- },
- "airbnb.com": {
-  "tries": 5,
-  "misses": 4,
   "tier": 6,
   "wins": 1,
-  "last_size": 264934,
+  "last_size": 185901,
   "fast_ok": 0,
-  "updated": "2026-12-09T01:12:07Z"
- },
- "southwest.com": {
-  "tries": 20,
-  "misses": 3,
-  "tier": 2,
-  "last_size": 1121549,
-  "wins": 17,
-  "source": "auto",
-  "updated": "2026-12-09T03:03:12Z",
-  "fast_ok": 2
- },
- "transavia.com": {
-  "tier": 2,
-  "last_size": 29084,
-  "wins": 78,
-  "tries": 78,
-  "source": "auto",
-  "updated": "2026-12-09T03:03:12.263020+00:00",
-  "fast_ok": 0,
-  "heavy": true
- },
- "boulanger.com": {
-  "tries": 23,
-  "tier": 2,
-  "wins": 22,
-  "last_size": 1490608,
-  "fast_ok": 0,
-  "updated": "2026-12-09T02:55:37Z",
-  "misses": 1
- },
- "cloudflare-ipfs.com": {
-  "tries": 27,
-  "tier": 6,
-  "wins": 22,
-  "last_size": 185338,
-  "fast_ok": 0,
-  "updated": "2026-12-09T02:57:49Z",
-  "misses": 5
+  "updated": "2026-12-09T18:08:25Z"
  },
  "trivago.com": {
-  "tries": 70,
+  "tries": 17,
+  "misses": 9,
   "tier": 2,
-  "wins": 70,
-  "last_size": 341067,
-  "fast_ok": 67,
-  "updated": "2026-12-09T03:02:57Z",
+  "wins": 8,
+  "last_size": 331898,
+  "fast_ok": 6,
+  "updated": "2026-12-09T18:40:24Z",
   "source": "auto"
  },
- "temu.com": {
-  "tier": 1,
-  "last_size": 2902,
-  "wins": 48,
-  "tries": 48,
-  "source": "auto",
-  "updated": "2026-12-09T03:02:59Z",
-  "fast_ok": 48
- },
- "capterra.com": {
-  "tries": 33,
-  "tier": 2,
-  "wins": 22,
-  "last_size": 204535,
-  "fast_ok": 0,
-  "updated": "2026-12-09T02:42:41Z",
-  "heavy": true,
-  "misses": 11
- },
  "cdiscount.com": {
-  "tries": 41,
-  "tier": 6,
-  "wins": 19,
-  "last_size": 125347,
-  "fast_ok": 0,
-  "updated": "2026-12-09T02:59:44Z",
-  "source": "auto",
-  "misses": 22,
-  "heavy": true
- },
- "wizzair.com": {
-  "tries": 12,
+  "tries": 26,
+  "misses": 18,
   "tier": 2,
-  "wins": 3,
-  "last_size": 1833858,
+  "wins": 8,
+  "last_size": 14233,
+  "fast_ok": 6,
+  "updated": "2026-12-09T18:40:25Z",
+  "source": "auto"
+ },
+ "cloudflare-ipfs.com": {
+  "tries": 8,
+  "misses": 7,
+  "tier": 9,
+  "wins": 1,
+  "last_size": 185338,
   "fast_ok": 0,
-  "updated": "2026-12-09T01:59:22Z",
-  "misses": 9
+  "updated": "2026-12-09T18:40:41Z"
+ },
+ "opodo.fr": {
+  "tries": 5,
+  "misses": 5
  },
  "facebook.com": {
   "tier": 2,
-  "last_size": 352126,
-  "wins": 16,
-  "tries": 16,
+  "last_size": 355329,
+  "wins": 11,
+  "tries": 11,
   "source": "auto",
-  "updated": "2026-12-09T03:03:12Z",
-  "fast_ok": 16
+  "updated": "2026-12-09T18:40:39Z",
+  "fast_ok": 11
  },
- "outlook.com": {
+ "southwest.com": {
   "tier": 2,
-  "last_size": 14177,
-  "wins": 16,
-  "tries": 28,
+  "last_size": 1121574,
+  "wins": 12,
+  "tries": 12,
   "source": "auto",
-  "updated": "2026-12-09T03:03:12Z",
-  "fast_ok": 1,
-  "misses": 12
+  "updated": "2026-12-09T18:40:40Z",
+  "fast_ok": 10
  },
- "opodo.fr": {
+ "monster.com": {
+  "tries": 3,
+  "misses": 3
+ },
+ "wizzair.com": {
+  "tries": 11,
+  "misses": 10,
+  "tier": 6,
+  "wins": 1,
+  "last_size": 1834425,
+  "fast_ok": 0,
+  "updated": "2026-12-09T18:31:24Z"
+ },
+ "etsy.com": {
+  "tries": 8,
+  "misses": 7,
+  "tier": 6,
+  "wins": 1,
+  "last_size": 238519,
+  "fast_ok": 0,
+  "updated": "2026-12-09T18:12:39Z"
+ },
+ "transavia.com": {
+  "tries": 12,
+  "misses": 5,
+  "tier": 2,
+  "last_size": 29150,
+  "wins": 7,
+  "source": "auto",
+  "updated": "2026-12-09T18:40:39Z",
+  "fast_ok": 7
+ },
+ "seloger.fr": {
+  "tries": 17,
+  "misses": 17
+ },
+ "gmail.com": {
   "tries": 7,
   "misses": 7
  },
- "seloger.fr": {
-  "tries": 20,
-  "misses": 20
+ "snapchat.com": {
+  "tries": 1,
+  "misses": 1
  },
- "lufthansa.com": {
-  "tries": 11,
-  "misses": 11
+ "britishairways.com": {
+  "tier": 2,
+  "last_size": 328980,
+  "wins": 1,
+  "tries": 2,
+  "source": "auto",
+  "updated": "2026-12-09T18:06:09Z",
+  "fast_ok": 1,
+  "misses": 1
  },
- "aliexpress.com": {
+ "ryanair.com": {
+  "tries": 1,
+  "tier": 6,
+  "wins": 1,
+  "last_size": 405727,
+  "fast_ok": 0,
+  "updated": "2026-12-09T18:06:43Z"
+ },
+ "airbnb.com": {
+  "tries": 1,
+  "tier": 6,
+  "wins": 1,
+  "last_size": 267414,
+  "fast_ok": 0,
+  "updated": "2026-12-09T18:06:59Z"
+ },
+ "booking.be": {
   "tries": 10,
-  "misses": 10
+  "tier": 2,
+  "wins": 8,
+  "last_size": 8859,
+  "fast_ok": 6,
+  "updated": "2026-12-09T18:39:41Z",
+  "misses": 2,
+  "source": "auto"
  },
- "monster.com": {
-  "tries": 11,
-  "misses": 11
+ "boulanger.com": {
+  "tries": 1,
+  "tier": 6,
+  "wins": 1,
+  "last_size": 1391555,
+  "fast_ok": 0,
+  "updated": "2026-12-09T18:08:35Z"
  },
- "gmail.com": {
+ "teams.com": {
   "tries": 9,
-  "misses": 9
+  "misses": 9,
+  "updated": "2026-12-09T18:39:13Z"
  },
  "telegram.org": {
   "tier": 1,
   "last_size": 20284,
-  "wins": 3,
-  "tries": 3,
+  "wins": 1,
+  "tries": 1,
   "source": "auto",
-  "updated": "2026-12-09T02:55:38Z",
-  "fast_ok": 3
+  "updated": "2026-12-09T18:09:18Z",
+  "fast_ok": 1
+ },
+ "akamai.com": {
+  "tries": 1,
+  "misses": 1
+ },
+ "zoopla.co.uk": {
+  "tries": 1,
+  "misses": 1
  },
  "pinterest.com": {
   "tier": 1,
-  "last_size": 1435229,
-  "wins": 3,
-  "tries": 3,
-  "source": "auto",
-  "updated": "2026-12-09T02:56:20Z",
-  "fast_ok": 3
- },
- "zoopla.co.uk": {
-  "tries": 3,
-  "misses": 2,
-  "tier": 6,
+  "last_size": 1463416,
   "wins": 1,
-  "last_size": 112580,
-  "heavy": true,
-  "fast_ok": 0,
-  "updated": "2026-12-09T02:56:18Z"
- },
- "g2.com": {
-  "tries": 2,
-  "tier": 2,
-  "wins": 2,
-  "last_size": 634049,
-  "fast_ok": 0,
-  "updated": "2026-12-09T02:47:40Z"
+  "tries": 1,
+  "source": "auto",
+  "updated": "2026-12-09T18:11:29Z",
+  "fast_ok": 1
  }
 }
