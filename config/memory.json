@@ -89,11 +89,11 @@
  "cloudamp.com": {
   "tier": 2,
   "last_size": 14598,
-  "wins": 43,
-  "tries": 43,
+  "wins": 48,
+  "tries": 48,
   "source": "auto",
-  "updated": "2026-12-10T22:30:28Z",
-  "fast_ok": 43
+  "updated": "2026-12-10T22:39:06Z",
+  "fast_ok": 48
  },
  "zillow.com": {
   "tier": 2,
