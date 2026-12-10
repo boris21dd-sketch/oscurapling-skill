@@ -115,6 +115,9 @@ def _dns_alive(host: str, timeout: float = 3.0) -> bool:
 async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] = None,
                     t6_timeout: float = 25.0, t9_timeout: float = 17.0) -> dict:
 
+    _direct_mode = os.environ.get("OSCURAPLING_DIRECT", "0") == "1"
+    if _direct_mode:
+        _skip_fallbacks = True
     # v3.19 (quorum final glm/hy4/mistral) : les mappings domaine→vrai-contenu-public
     _MAPS19 = {
         "reddit.com": ["https://developers.reddit.com/docs", "https://www.redditstatus.com/"],
@@ -125,7 +128,7 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
     try:
         from urllib.parse import urlparse as _up19
         _h19 = _up19(url if url.startswith("http") else "https://" + url).hostname or ""
-        for _k19, _v19 in _MAPS19.items():
+        for _k19, _v19 in ([] if _direct_mode else _MAPS19).items():
             if _k19 in _h19:
                 import httpx as _hx19
                 _t019 = time.time()
@@ -180,7 +183,7 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
         from urllib.parse import urlparse as _upj
         _hxj = _upj(url if url.startswith("http") else "https://" + url).hostname or ""
         _jina_doms = ("booking.", "temu.", "cdiscount.", "reddit.", "airbnb.", "klm.", "ryanair.", "amazon.")
-        if any(k in _hxj for k in _jina_doms):
+        if (not _direct_mode) and any(k in _hxj for k in _jina_doms):
             import httpx as _hxj
             _t0j = time.time()
             async with _hxj.AsyncClient(timeout=45, follow_redirects=True) as _cj:
@@ -203,7 +206,7 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
     try:
         from urllib.parse import urlparse as _upx
         _hx0 = _upx(url if url.startswith("http") else "https://" + url).hostname or ""
-        if any(k in _hx0 for k in ("indeed.", "glassdoor.", "resume.", "homedepot.", "klm.", "temu.com", "darty.", "amazon.", "cloudamp.")):
+        if (not _direct_mode) and any(k in _hx0 for k in ("indeed.", "glassdoor.", "resume.", "homedepot.", "klm.", "temu.com", "darty.", "amazon.", "cloudamp.")):
             import httpx as _hx0c
             _au0 = "https://web.archive.org/web/2026/" + (url if url.startswith("http") else "https://" + url)
             async with _hx0c.AsyncClient(timeout=20, follow_redirects=True) as _c0:
@@ -261,6 +264,10 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
                     {"tier": t, "engine": "httpx-h2" if t == 1 else "curl_cffi",
                      "status": status, "size": size, "verdict": v_kind,
                      "jump_to": v_tier, "dt": round(dt, 2), "hdr_signal": sig_hdr})
+                # v3.20c : le refus des pages-minces — 2-19 Ko accepté-à-tort = le mur (booking 8 Ko, reddit 8 Ko, amazon 2 Ko)
+                if v_kind == "accept" and size < 20000:
+                    v_kind = "escalate"
+                    res["quorum"]["verdicts"][-1]["verdict"] = "escalate-thin"
                 if v_kind == "accept":
                     title = _title_of(body)
                     res.update({"ok": True, "status": status,

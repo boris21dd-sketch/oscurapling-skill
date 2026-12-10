@@ -180,13 +180,13 @@
   "source": "auto"
  },
  "reddit.com": {
-  "tier": 1,
-  "last_size": 8397,
-  "wins": 31,
-  "tries": 31,
+  "tier": 2,
+  "last_size": 166949,
+  "wins": 33,
+  "tries": 33,
   "source": "auto",
-  "updated": "2026-12-10T21:51:15Z",
-  "fast_ok": 31
+  "updated": "2026-12-10T23:03:26Z",
+  "fast_ok": 33
  },
  "slack.com": {
   "tier": 1,
@@ -207,13 +207,13 @@
   "fast_ok": 15
  },
  "amazon.fr": {
-  "tier": 1,
-  "last_size": 2007,
-  "wins": 13,
-  "tries": 13,
+  "tier": 2,
+  "last_size": 1528458,
+  "wins": 15,
+  "tries": 15,
   "source": "auto",
-  "updated": "2026-12-10T19:37:43Z",
-  "fast_ok": 13
+  "updated": "2026-12-10T23:03:34Z",
+  "fast_ok": 0
  },
  "immoweb.be": {
   "tries": 24,
@@ -354,12 +354,12 @@
   "fast_ok": 6
  },
  "darty.com": {
-  "tries": 13,
-  "tier": 6,
-  "wins": 13,
-  "last_size": 185272,
+  "tries": 14,
+  "tier": 2,
+  "wins": 14,
+  "last_size": 789119,
   "fast_ok": 0,
-  "updated": "2026-12-10T19:39:47Z",
+  "updated": "2026-12-10T23:02:43Z",
   "heavy": true,
   "source": "auto"
  },
@@ -507,12 +507,12 @@
   "heavy": true
  },
  "cdiscount.com": {
-  "tries": 18,
-  "tier": 6,
-  "wins": 18,
-  "last_size": 134875,
+  "tries": 19,
+  "tier": 2,
+  "wins": 19,
+  "last_size": 814431,
   "fast_ok": 0,
-  "updated": "2026-12-10T19:43:37Z",
+  "updated": "2026-12-10T23:02:51Z",
   "heavy": true,
   "source": "auto"
  },
@@ -553,12 +553,12 @@
   "source": "auto"
  },
  "booking.com": {
-  "tries": 17,
+  "tries": 20,
   "tier": 2,
-  "wins": 17,
-  "last_size": 8859,
-  "fast_ok": 15,
-  "updated": "2026-12-10T21:25:47Z",
+  "wins": 20,
+  "last_size": 660979,
+  "fast_ok": 0,
+  "updated": "2026-12-10T23:03:18Z",
   "source": "auto"
  },
  "whatsapp.com": {
@@ -570,12 +570,12 @@
   "updated": "2026-12-10T19:34:34Z"
  },
  "klm.com": {
-  "tries": 5,
+  "tries": 6,
   "tier": 2,
-  "wins": 5,
-  "last_size": 2721,
-  "fast_ok": 3,
-  "updated": "2026-12-10T19:34:43Z",
+  "wins": 6,
+  "last_size": 513960,
+  "fast_ok": 4,
+  "updated": "2026-12-10T23:02:44Z",
   "source": "auto"
  },
  "g2.com": {
