@@ -182,11 +182,11 @@
  "reddit.com": {
   "tier": 1,
   "last_size": 8397,
-  "wins": 29,
-  "tries": 29,
+  "wins": 31,
+  "tries": 31,
   "source": "auto",
-  "updated": "2026-12-10T19:45:31Z",
-  "fast_ok": 29
+  "updated": "2026-12-10T21:51:15Z",
+  "fast_ok": 31
  },
  "slack.com": {
   "tier": 1,

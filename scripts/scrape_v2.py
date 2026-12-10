@@ -115,6 +115,26 @@ def _dns_alive(host: str, timeout: float = 3.0) -> bool:
 async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] = None,
                     t6_timeout: float = 25.0, t9_timeout: float = 17.0) -> dict:
 
+    # v3.17b (quorum-multi-LLM, mistral) : reddit → old.reddit.com (l'ancien frontend sans le block)
+    try:
+        from urllib.parse import urlparse as _upr
+        _hxr = _upr(url if url.startswith("http") else "https://" + url).hostname or ""
+        if _hxr.endswith("reddit.com"):
+            import httpx as _hxr2
+            _t0r = time.time()
+            async with _hxr2.AsyncClient(timeout=30, follow_redirects=True) as _cr:
+                _rr = await _cr.get("https://old.reddit.com" + (_upr(url).path or "/"),
+                                    headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/131"})
+                _txtr = _rr.text or ""
+            if _rr.status_code in (200, 302) and len(_txtr) > 100000:
+                _mtr = re.search(r"<title>([^<]*)</title>", _txtr)
+                return {"ok": True, "url": url, "url_final": str(_rr.url), "status": 200,
+                        "engine_used": "old-reddit", "tier_used": 12,
+                        "html_len": len(_txtr), "title": (_mtr.group(1)[:60] if _mtr else "reddit"),
+                        "timing_ms": round((time.time()-_t0r)*1000, 1),
+                        "quorum": {"signals": ["old-reddit"], "verdicts": []}}
+    except Exception:
+        pass
     # v3.16 (quorum-par-mur) : le fallback JINA (r.jina.ai — le reader gratuit, sans clé) pour les murs-CF/bot
     try:
         from urllib.parse import urlparse as _upj
@@ -143,7 +163,7 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
     try:
         from urllib.parse import urlparse as _upx
         _hx0 = _upx(url if url.startswith("http") else "https://" + url).hostname or ""
-        if any(k in _hx0 for k in ("indeed.", "glassdoor.", "resume.", "homedepot.")):
+        if any(k in _hx0 for k in ("indeed.", "glassdoor.", "resume.", "homedepot.", "klm.", "temu.com", "darty.")):
             import httpx as _hx0c
             _au0 = "https://web.archive.org/web/2026/" + (url if url.startswith("http") else "https://" + url)
             async with _hx0c.AsyncClient(timeout=20, follow_redirects=True) as _c0:
