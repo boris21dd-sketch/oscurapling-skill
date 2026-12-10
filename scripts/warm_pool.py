@@ -292,10 +292,21 @@ class WarmBrowserPool:
             ok_b = False
             for attempt in range(max_reload):     # le reload ×2 du tier-8 (Bookings)
                 try:
-                    await pg.goto(url, wait_until="domcontentloaded", timeout=timeout * 1000)
+                    # v3.13c : commit (jamais domcontentloaded — le challenge Akamai bloque le DOM)
+                    try:
+                        await pg.goto(url, wait_until="commit", timeout=timeout * 1000)
+                    except Exception:
+                        pass
                 except Exception as ex:
                     err = str(ex)[:110]
                 await pg.wait_for_timeout(int(6000 + attempt * 2500))  # 6→8.5→11 s adaptatif
+                # v3.13b (quorum hy4+glm) : warm-up souris CDP (~20 moves trustés) — Akamai/FP-scoring
+                try:
+                    for _i in range(20):
+                        await pg.mouse.move(100 + _i * 50, 300 + (_i % 5) * 60)
+                        await pg.wait_for_timeout(100)
+                except Exception:
+                    pass
                 try:
                     content = await pg.content()
                     title = (await pg.title()) or ""

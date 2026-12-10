@@ -234,6 +234,15 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
                         _WP.append(wp)
                     r9 = await wp.t9_fetch(url, timeout=t9_timeout)
                     ok, size, title, err = r9["ok"], r9["size"], r9["title"], r9["err"]
+                    if not ok:
+                        # v3.13d : fallback pool→direct (la recette directe passe LM/Akamai)
+                        try:
+                            from antibot_tiers import PatchrightTier9
+                            _t9d = PatchrightTier9()
+                            ok, size, title, err, _ = await _t9d.fetch(url, timeout=t9_timeout)
+                            await _t9d.close()
+                        except Exception:
+                            pass
                     res["quorum"]["clearance_hit"] = bool(r9.get("clearance_hit"))
                     res["quorum"]["warm"] = not r9.get("cold", True)
                 else:

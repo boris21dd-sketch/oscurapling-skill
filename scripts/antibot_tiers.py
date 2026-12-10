@@ -414,7 +414,21 @@ class PatchrightTier9:
         ok, size, title, err = False, 0, "", ""
         for attempt in range(3):  # les reload ×2 du tier-8 (Booking 935 Ko pass 2e)
             try:
-                await pg.goto(_norm_url(url), wait_until="domcontentloaded", timeout=timeout * 1000)
+                # v3.13 (quorum glm+hy4) : les sites JS-lourds (boulanger) — commit + race 8s, jamais attendre networkidle
+                import asyncio as _aio
+                try:
+                    await _aio.wait_for(pg.goto(_norm_url(url), wait_until="commit", timeout=timeout * 1000), timeout + 8.0)
+                except _aio.TimeoutError:
+                    pass
+                await pg.wait_for_timeout(8000)
+                # v3.13b (quorum hy4+glm) : warm-up souris CDP (~20 moves trustés) — Akamai score la session entière
+                try:
+                    for _i in range(20):
+                        await pg.mouse.move(100 + _i * 50, 300 + (_i % 5) * 60)
+                        await pg.wait_for_timeout(120)
+                    await pg.wait_for_timeout(2000)
+                except Exception:
+                    pass
             except Exception as ex:
                 err = str(ex)[:110]
             await pg.wait_for_timeout(int(6000 + attempt * 2500))  # 6 → 8.5 → 11 s d'attente adaptative
