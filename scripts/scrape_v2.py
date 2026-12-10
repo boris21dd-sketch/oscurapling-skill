@@ -327,10 +327,14 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
                             f"blocked_or_unreachable (order {res['order']})")
             qr.record_stat("blocked", url, time.time() - t0, False)
         res["timing_ms"] = round((time.time() - t0) * 1000, 1)
-        # v3.15 (honnêteté-banc) : le contract ok=True SEULEMENT avec le vrai contenu (>=50 Ko ou archive-tier)
+        # v3.15b (honnêteté-banc) : ok=True si contenu>=50 Ko, OU (>=20 Ko ET titre-valide non-mur) — les vraies pages légères passent
         if res.get("ok") and res.get("tier_used") not in (10,) and (res.get("html_len") or 0) < 50000:
-            res["ok"] = False
-            res["error"] = "thin-content (<50 Ko) — mur ou redirect"
+            _len15 = res.get("html_len") or 0
+            _t15 = (res.get("title") or "").lower()
+            _mur15 = any(k in _t15 for k in ("just a moment", "access denied", "error", "attention", "blocked", "verification"))
+            if _len15 < 20000 or _mur15:
+                res["ok"] = False
+                res["error"] = f"thin-content ({_len15} o) — mur/redirect"
         if wp is not None and not os.environ.get("OSCURAPLING_WARM_EXIT"):
             try:
                 await wp.shutdown()
