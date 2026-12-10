@@ -91,7 +91,7 @@ def verdict_content(content: str, title: str = "", status: int = 0) -> bool:
         return False
     head = (content[:20000]).lower()
     for t in ("just a moment", "attention required", "cf-chl-widget",
-              "enable javascript and cookies", "px-captcha", "captcha-delivery"):
+              "enable javascript and cookies", "px-captcha"):
         if t in head:
             return False
     tt = (title or "").lower()
@@ -300,11 +300,14 @@ class WarmBrowserPool:
                 except Exception as ex:
                     err = str(ex)[:110]
                 await pg.wait_for_timeout(int(6000 + attempt * 2500))  # 6→8.5→11 s adaptatif
-                # v3.13b (quorum hy4+glm) : warm-up souris CDP (~20 moves trustés) — Akamai/FP-scoring
+                # v3.14 (quorum-par-site hy4/glm) : poll _abck au lieu du mouse-warmup (plus propre — pas de simulation)
                 try:
-                    for _i in range(20):
-                        await pg.mouse.move(100 + _i * 50, 300 + (_i % 5) * 60)
-                        await pg.wait_for_timeout(100)
+                    for _iw in range(8):
+                        _ck = await slot["ctx"].cookies(url)
+                        _ab = [c for c in _ck if c.get("name") == "_abck"]
+                        if _ab and not str(_ab[0].get("value", "")).startswith("~-1~"):
+                            break
+                        await pg.wait_for_timeout(1000)
                 except Exception:
                     pass
                 try:

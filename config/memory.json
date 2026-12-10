@@ -687,9 +687,14 @@
   "updated": "2026-12-10T12:11:32Z"
  },
  "leroymerlin.fr": {
-  "tries": 20,
-  "misses": 20,
-  "updated": "2026-12-10T15:56:46Z"
+  "tries": 23,
+  "misses": 22,
+  "updated": "2026-12-10T17:42:09Z",
+  "tier": 6,
+  "wins": 1,
+  "last_size": 617081,
+  "heavy": true,
+  "fast_ok": 0
  },
  "castorama.fr": {
   "tier": 1,

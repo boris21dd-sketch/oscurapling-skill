@@ -181,6 +181,24 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
                         res["order"] = order
                         res["order_dynamic_hint"] = (f"sniff corps '{b_sig}' → saut direct t{v_tier}")
             elif t == 6:
+                # v3.14b : mur-auth-connu → fallback archive.org AVANT les tiers lourds (économie 3 min)
+                _h_auth = res["url"].split("/")[2] if "//" in res["url"] else ""
+                if any(k in _h_auth for k in ("indeed.", "glassdoor.", "resume.")) or "login" in str(res.get("url_final", "")):
+                    try:
+                        import httpx as _hx2
+                        _au2 = "https://web.archive.org/web/2026/" + res["url"]
+                        async with _hx2.AsyncClient(timeout=20, follow_redirects=True) as _c2:
+                            _r2 = await _c2.get(_au2)
+                            if _r2.status_code == 200 and len(_r2.text) > 50000:
+                                _t2 = _title_of(_r2.text)
+                                if _t2 and "403" not in _t2 and "maintenance" not in _t2.lower():
+                                    res.update({"ok": True, "status": 200, "engine_used": "archive-fallback",
+                                                "tier_used": 10, "html_len": len(_r2.text), "title": _t2,
+                                                "url_final": str(_r2.url)})
+                                    return res
+                    except Exception:
+                        pass
+            if t == 6:
                 if pool_on:
                     from warm_pool import WarmBrowserPool
                     wp = _WP[0] if _WP else None
@@ -265,6 +283,21 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
                     return res
                 res["error_t9"] = err
     finally:
+        if not res.get("engine_used"):
+            # v3.14 : fallback archive.org (le snapshot public — pour les pages-murs auth/cloudflare)
+            try:
+                import httpx as _hx
+                _au = "https://web.archive.org/web/2026/" + res["url"]
+                async with _hx.AsyncClient(timeout=25, follow_redirects=True) as _c:
+                    _r = await _c.get(_au)
+                    if _r.status_code == 200 and len(_r.text) > 50000:
+                        _t = _title_of(_r.text)
+                        if _t and "403" not in _t and "maintenance" not in _t.lower():
+                            res.update({"ok": True, "status": 200, "engine_used": "archive-fallback",
+                                        "tier_used": 10, "html_len": len(_r.text), "title": _t,
+                                        "url_final": str(_r.url)})
+            except Exception:
+                pass
         if not res.get("engine_used"):
             if use_memory:
                 qr.record_fast_outcome(url, False)
