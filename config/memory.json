@@ -105,12 +105,12 @@
   "fast_ok": 2
  },
  "glassdoor.com": {
-  "tries": 9,
-  "tier": 2,
-  "wins": 9,
-  "last_size": 270003,
+  "tries": 10,
+  "tier": 6,
+  "wins": 10,
+  "last_size": 388364,
   "fast_ok": 0,
-  "updated": "2026-12-10T12:08:56Z",
+  "updated": "2026-12-10T16:03:17Z",
   "heavy": true
  },
  "discord.com": {
@@ -424,13 +424,13 @@
   "source": "auto"
  },
  "boulanger.com": {
-  "tries": 7,
+  "tries": 9,
   "tier": 2,
   "wins": 3,
   "last_size": 1391628,
   "fast_ok": 0,
-  "updated": "2026-12-10T12:10:51Z",
-  "misses": 4
+  "updated": "2026-12-10T16:03:00Z",
+  "misses": 6
  },
  "telegram.org": {
   "tier": 1,
@@ -479,9 +479,9 @@
   "heavy": true
  },
  "indeed.com": {
-  "tries": 6,
-  "misses": 6,
-  "updated": "2026-12-10T11:55:53Z"
+  "tries": 8,
+  "misses": 8,
+  "updated": "2026-12-10T16:01:00Z"
  },
  "opodo.fr": {
   "tries": 4,
@@ -687,9 +687,9 @@
   "updated": "2026-12-10T12:11:32Z"
  },
  "leroymerlin.fr": {
-  "tries": 18,
-  "misses": 18,
-  "updated": "2026-12-10T15:52:09Z"
+  "tries": 20,
+  "misses": 20,
+  "updated": "2026-12-10T15:56:46Z"
  },
  "castorama.fr": {
   "tier": 1,
@@ -701,9 +701,9 @@
   "fast_ok": 2
  },
  "leroymerlin.com": {
-  "tries": 4,
-  "misses": 4,
-  "updated": "2026-12-10T12:13:02Z"
+  "tries": 6,
+  "misses": 6,
+  "updated": "2026-12-10T15:58:48Z"
  },
  "x.com": {
   "tier": 1,
