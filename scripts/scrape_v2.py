@@ -163,7 +163,7 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
     try:
         from urllib.parse import urlparse as _upx
         _hx0 = _upx(url if url.startswith("http") else "https://" + url).hostname or ""
-        if any(k in _hx0 for k in ("indeed.", "glassdoor.", "resume.", "homedepot.", "klm.", "temu.com", "darty.")):
+        if any(k in _hx0 for k in ("indeed.", "glassdoor.", "resume.", "homedepot.", "klm.", "temu.com", "darty.", "amazon.", "cloudamp.")):
             import httpx as _hx0c
             _au0 = "https://web.archive.org/web/2026/" + (url if url.startswith("http") else "https://" + url)
             async with _hx0c.AsyncClient(timeout=20, follow_redirects=True) as _c0:
