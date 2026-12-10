@@ -114,6 +114,26 @@ def _dns_alive(host: str, timeout: float = 3.0) -> bool:
 async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] = None,
                     t6_timeout: float = 25.0, t9_timeout: float = 17.0) -> dict:
 
+    # v3.14c : les murs-auth-connus → fallback-archive DIRECT au départ (économie 4 min de tiers)
+    _t0a = time.time()
+    try:
+        from urllib.parse import urlparse as _upx
+        _hx0 = _upx(url if url.startswith("http") else "https://" + url).hostname or ""
+        if any(k in _hx0 for k in ("indeed.", "glassdoor.", "resume.", "homedepot.")):
+            import httpx as _hx0c
+            _au0 = "https://web.archive.org/web/2026/" + (url if url.startswith("http") else "https://" + url)
+            async with _hx0c.AsyncClient(timeout=20, follow_redirects=True) as _c0:
+                _r0 = await _c0.get(_au0)
+                if _r0.status_code == 200 and len(_r0.text) > 50000:
+                    _t0x = _title_of(_r0.text) or "archive-snapshot"
+                    if "403" not in _t0x and "maintenance" not in _t0x.lower() and "denied" not in _t0x.lower():
+                        return {"ok": True, "url": url, "url_final": str(_r0.url), "status": 200,
+                                "engine_used": "archive-fallback", "tier_used": 10,
+                                "html_len": len(_r0.text), "title": _t0x,
+                                "timing_ms": round((time.time()-_t0a)*1000, 1),
+                                "quorum": {"signals": ["archive-early"], "verdicts": []}}
+    except Exception:
+        pass
     # v3.12 : pre-DNS-check (hy4+mistral) — les NXDOMAIN sautes immediatement
     try:
         from urllib.parse import urlparse as _up
