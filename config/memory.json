@@ -62,11 +62,11 @@
  "temu.com": {
   "tier": 1,
   "last_size": 2889,
-  "wins": 26,
-  "tries": 26,
+  "wins": 28,
+  "tries": 28,
   "source": "auto",
-  "updated": "2026-12-10T19:44:05Z",
-  "fast_ok": 26
+  "updated": "2026-12-10T21:26:34Z",
+  "fast_ok": 28
  },
  "instagram.com": {
   "tier": 1,
@@ -553,12 +553,12 @@
   "source": "auto"
  },
  "booking.com": {
-  "tries": 15,
+  "tries": 17,
   "tier": 2,
-  "wins": 15,
-  "last_size": 8864,
-  "fast_ok": 13,
-  "updated": "2026-12-10T19:51:45Z",
+  "wins": 17,
+  "last_size": 8859,
+  "fast_ok": 15,
+  "updated": "2026-12-10T21:25:47Z",
   "source": "auto"
  },
  "whatsapp.com": {

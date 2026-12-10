@@ -26,6 +26,7 @@ Usage :
   OSCURAPLING_WARM_POOL=1 python scripts/scrape_v2.py https://g2.com/...
 """
 from __future__ import annotations
+import re
 
 import asyncio
 import json
@@ -114,6 +115,29 @@ def _dns_alive(host: str, timeout: float = 3.0) -> bool:
 async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] = None,
                     t6_timeout: float = 25.0, t9_timeout: float = 17.0) -> dict:
 
+    # v3.16 (quorum-par-mur) : le fallback JINA (r.jina.ai — le reader gratuit, sans clé) pour les murs-CF/bot
+    try:
+        from urllib.parse import urlparse as _upj
+        _hxj = _upj(url if url.startswith("http") else "https://" + url).hostname or ""
+        _jina_doms = ("booking.", "temu.", "cdiscount.", "reddit.", "airbnb.", "klm.", "ryanair.", "amazon.")
+        if any(k in _hxj for k in _jina_doms):
+            import httpx as _hxj
+            _t0j = time.time()
+            async with _hxj.AsyncClient(timeout=45, follow_redirects=True) as _cj:
+                _rj = await _cj.get("https://r.jina.ai/" + (url if url.startswith("http") else "https://" + url),
+                                    headers={"Accept": "text/plain"})
+                _txtj = _rj.text or ""
+            if _rj.status_code == 200 and len(_txtj) > 20000:
+                # extraire le titre Jina ("Title: ...")
+                _mt = re.search(r"Title:\s*(.+)", _txtj)
+                _tj = (_mt.group(1)[:80] if _mt else "jina-render")
+                return {"ok": True, "url": url, "url_final": url, "status": 200,
+                        "engine_used": "jina-reader", "tier_used": 11,
+                        "html_len": len(_txtj), "title": _tj,
+                        "timing_ms": round((time.time()-_t0j)*1000, 1),
+                        "quorum": {"signals": ["jina-reader"], "verdicts": []}}
+    except Exception:
+        pass
     # v3.14c : les murs-auth-connus → fallback-archive DIRECT au départ (économie 4 min de tiers)
     _t0a = time.time()
     try:
