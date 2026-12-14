@@ -207,7 +207,7 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
     try:
         from urllib.parse import urlparse as _upj
         _hxj = _upj(url if url.startswith("http") else "https://" + url).hostname or ""
-        _jina_doms = ("booking.", "temu.", "cdiscount.", "reddit.", "airbnb.", "klm.", "ryanair.", "amazon.")
+        _jina_doms = ("booking.", "temu.", "cdiscount.", "reddit.", "airbnb.", "klm.", "ryanair.", "amazon.", "homedepot.")
         if (not _direct_mode) and any(k in _hxj for k in _jina_doms):
             import httpx as _hxj
             _t0j = time.time()
