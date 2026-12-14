@@ -87,8 +87,14 @@ def verdict_content(content: str, title: str = "", status: int = 0) -> bool:
     JAMAIS le mot 'robot/verify' dans le body (les footers des vraies pages)."""
     if status and status >= 400:
         return False
-    if len(content or "") < 90_000:
+    _len = len(content or "")
+    if _len < 20000:
         return False
+    if _len < 50000:
+        # v3.21 : les vraies pages 20-50 Ko passent si le titre est valide (pas de mur)
+        tt0 = (title or "").lower()
+        if not tt0 or any(k in tt0[:30] for k in ("just a moment", "access denied", "error", "attention", "blocked", "verification", "oops")):
+            return False
     head = (content[:20000]).lower()
     for t in ("just a moment", "attention required", "cf-chl-widget",
               "enable javascript and cookies", "px-captcha"):

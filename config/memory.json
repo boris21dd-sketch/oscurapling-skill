@@ -90,11 +90,11 @@
   "tier": 2,
   "last_size": 14598,
   "wins": 48,
-  "tries": 56,
+  "tries": 58,
   "source": "auto",
-  "updated": "2026-12-11T06:14:05Z",
+  "updated": "2026-12-14T00:49:27Z",
   "fast_ok": 48,
-  "misses": 8
+  "misses": 10
  },
  "zillow.com": {
   "tier": 2,
@@ -484,9 +484,13 @@
   "heavy": true
  },
  "indeed.com": {
-  "tries": 8,
+  "tries": 9,
   "misses": 8,
-  "updated": "2026-12-10T16:01:00Z"
+  "updated": "2026-12-14T00:54:28Z",
+  "tier": 6,
+  "wins": 1,
+  "last_size": 289781,
+  "fast_ok": 0
  },
  "opodo.fr": {
   "tries": 8,
@@ -554,12 +558,12 @@
   "source": "auto"
  },
  "booking.com": {
-  "tries": 26,
+  "tries": 27,
   "tier": 2,
-  "wins": 26,
-  "last_size": 618298,
+  "wins": 27,
+  "last_size": 41475,
   "fast_ok": 0,
-  "updated": "2026-12-11T06:17:18Z",
+  "updated": "2026-12-14T00:53:31Z",
   "source": "auto"
  },
  "whatsapp.com": {
@@ -864,8 +868,17 @@
   "updated": "2026-12-11T06:20:31Z"
  },
  "homedepot.com": {
+  "tries": 4,
+  "misses": 4,
+  "updated": "2026-12-14T00:51:53Z"
+ },
+ "html.duckduckgo.com": {
+  "tier": 1,
+  "last_size": 36086,
+  "wins": 2,
   "tries": 2,
-  "misses": 2,
-  "updated": "2026-12-10T23:32:56Z"
+  "source": "auto",
+  "updated": "2026-12-14T00:16:42Z",
+  "fast_ok": 2
  }
 }

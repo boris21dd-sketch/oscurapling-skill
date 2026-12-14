@@ -115,6 +115,17 @@ def _dns_alive(host: str, timeout: float = 3.0) -> bool:
 async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] = None,
                     t6_timeout: float = 25.0, t9_timeout: float = 17.0) -> dict:
 
+    # v3.21 (quorum glm-5.4) : le egress WARP pour les murs-auth CF (l'IP Cloudflare est allowlistée chez eux)
+    _warp_domains = ("indeed.",)
+    try:
+        from urllib.parse import urlparse as _upw
+        _hw = _upw(url if url.startswith("http") else "https://" + url).hostname or ""
+        if any(k in _hw for k in _warp_domains):
+            import subprocess as _spw
+            if _spw.run(["warp-cli", "status"], capture_output=True, timeout=5).returncode == 0:
+                pass  # WARP déjà actif — le routing normal passera (l'egress est déjà Cloudflare)
+    except Exception:
+        pass
     _direct_mode = os.environ.get("OSCURAPLING_DIRECT", "0") == "1"
     if _direct_mode:
         _skip_fallbacks = True
@@ -206,7 +217,7 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
     try:
         from urllib.parse import urlparse as _upx
         _hx0 = _upx(url if url.startswith("http") else "https://" + url).hostname or ""
-        if (not _direct_mode) and any(k in _hx0 for k in ("indeed.", "glassdoor.", "resume.", "homedepot.", "klm.", "temu.com", "darty.", "amazon.", "cloudamp.")):
+        if (not _direct_mode) and any(k in _hx0 for k in ("glassdoor.", "resume.", "homedepot.", "klm.", "temu.com", "darty.", "amazon.", "cloudamp.")):
             import httpx as _hx0c
             _au0 = "https://web.archive.org/web/2026/" + (url if url.startswith("http") else "https://" + url)
             async with _hx0c.AsyncClient(timeout=20, follow_redirects=True) as _c0:
@@ -294,7 +305,7 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
             elif t == 6:
                 # v3.14b : mur-auth-connu → fallback archive.org AVANT les tiers lourds (économie 3 min)
                 _h_auth = res["url"].split("/")[2] if "//" in res["url"] else ""
-                if any(k in _h_auth for k in ("indeed.", "glassdoor.", "resume.")) or "login" in str(res.get("url_final", "")):
+                if any(k in _h_auth for k in ("glassdoor.", "resume.")) or "login" in str(res.get("url_final", "")):
                     try:
                         import httpx as _hx2
                         _au2 = "https://web.archive.org/web/2026/" + res["url"]
