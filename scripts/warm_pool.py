@@ -88,7 +88,7 @@ def verdict_content(content: str, title: str = "", status: int = 0) -> bool:
     if status and status >= 400:
         return False
     _len = len(content or "")
-    if _len < 20000:
+    if _len < 15000:
         return False
     if _len < 50000:
         # v3.21 : les vraies pages 20-50 Ko passent si le titre est valide (pas de mur)

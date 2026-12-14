@@ -448,7 +448,8 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
             _len15 = res.get("html_len") or 0
             _t15 = (res.get("title") or "").lower()
             _mur15 = any(k in _t15 for k in ("just a moment", "access denied", "error", "attention", "blocked", "verification"))
-            if _len15 < 20000 or _mur15:
+            # v3.23 : les pages légères légitimes (15 Ko+, titre valide) passent — ex Anubis 16 Ko
+            if _len15 < 15000 or _mur15:
                 res["ok"] = False
                 res["error"] = f"thin-content ({_len15} o) — mur/redirect"
         if wp is not None and not os.environ.get("OSCURAPLING_WARM_EXIT"):

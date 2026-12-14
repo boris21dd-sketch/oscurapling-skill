@@ -886,5 +886,14 @@
   "source": "auto",
   "updated": "2026-12-14T00:16:42Z",
   "fast_ok": 2
+ },
+ "anubis.techaro.lol": {
+  "tries": 4,
+  "tier": 2,
+  "wins": 2,
+  "last_size": 15565,
+  "fast_ok": 0,
+  "updated": "2026-12-14T21:01:31Z",
+  "misses": 2
  }
 }
