@@ -115,8 +115,22 @@ def _dns_alive(host: str, timeout: float = 3.0) -> bool:
 async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] = None,
                     t6_timeout: float = 25.0, t9_timeout: float = 17.0) -> dict:
 
-    # v3.21 (quorum glm-5.4) : le egress WARP pour les murs-auth CF (l'IP Cloudflare est allowlistée chez eux)
-    _warp_domains = ("indeed.",)
+    # v3.22 : le WARP SÉLECTIF — connect pour les murs-CF connus, disconnect pour le reste (l'IP normale passe darty/fnac/etsy)
+    import subprocess as _spw22, time as _tw22
+    try:
+        from urllib.parse import urlparse as _upw22
+        _hw22 = _upw22(url if url.startswith("http") else "https://" + url).hostname or ""
+        _need_warp = any(k in _hw22 for k in ("indeed.",))
+        _cur = _spw22.run(["warp-cli", "status"], capture_output=True, timeout=5)
+        _warp_on = b"Connected" in (_cur.stdout or b"")
+        if _need_warp and not _warp_on:
+            _spw22.run(["warp-cli", "--accept-tos", "connect"], capture_output=True, timeout=10)
+            _tw22.sleep(4)
+        elif not _need_warp and _warp_on:
+            _spw22.run(["warp-cli", "--accept-tos", "disconnect"], capture_output=True, timeout=10)
+            _tw22.sleep(3)
+    except Exception:
+        pass
     try:
         from urllib.parse import urlparse as _upw
         _hw = _upw(url if url.startswith("http") else "https://" + url).hostname or ""
