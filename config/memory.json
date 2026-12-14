@@ -285,12 +285,12 @@
   "misses": 4
  },
  "fnac.com": {
-  "tries": 25,
+  "tries": 26,
   "tier": 1,
-  "wins": 21,
-  "last_size": 533745,
+  "wins": 22,
+  "last_size": 537452,
   "fast_ok": 0,
-  "updated": "2026-12-14T01:19:17Z",
+  "updated": "2026-12-14T21:24:35.254467+00:00",
   "heavy": true,
   "source": "auto",
   "misses": 4
@@ -357,12 +357,12 @@
   "fast_ok": 9
  },
  "darty.com": {
-  "tries": 29,
+  "tries": 30,
   "tier": 1,
-  "wins": 21,
-  "last_size": 659256,
+  "wins": 22,
+  "last_size": 661315,
   "fast_ok": 0,
-  "updated": "2026-12-14T01:58:54Z",
+  "updated": "2026-12-14T21:24:36.456587+00:00",
   "heavy": true,
   "source": "auto",
   "misses": 8
@@ -477,12 +477,12 @@
   "fast_ok": 15
  },
  "etsy.com": {
-  "tries": 24,
-  "tier": 2,
-  "wins": 22,
-  "last_size": 239276,
+  "tries": 25,
+  "tier": 6,
+  "wins": 23,
+  "last_size": 239521,
   "fast_ok": 0,
-  "updated": "2026-12-14T01:31:23Z",
+  "updated": "2026-12-14T21:24:47Z",
   "source": "auto",
   "heavy": true,
   "misses": 2
