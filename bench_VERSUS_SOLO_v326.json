@@ -1,0 +1,3614 @@
+{
+ "resume": {
+  "A": {
+   "ok": 146,
+   "n": 149,
+   "pct": 98.0,
+   "t_moy": 12.7
+  },
+  "B": {
+   "ok": 127,
+   "n": 149,
+   "pct": 85.2,
+   "t_moy": 29.6
+  },
+  "C": {
+   "ok": 76,
+   "n": 149,
+   "pct": 51.0,
+   "t_moy": 0.8
+  },
+  "D": {
+   "ok": 60,
+   "n": 149,
+   "pct": 40.3,
+   "t_moy": 1.4
+  }
+ },
+ "detail": {
+  "A": {
+   "https://booking.be/login": {
+    "ok": 1,
+    "len": 97367,
+    "tier": "11",
+    "t": 16.9
+   },
+   "https://netflix.com/login": {
+    "ok": 1,
+    "len": 644805,
+    "tier": "1",
+    "t": 1.5
+   },
+   "https://shopify.com/about": {
+    "ok": 1,
+    "len": 807116,
+    "tier": "2",
+    "t": 0.8
+   },
+   "https://booking.com/en": {
+    "ok": 1,
+    "len": 89876,
+    "tier": "11",
+    "t": 4.7
+   },
+   "https://linkedin.com/about": {
+    "ok": 1,
+    "len": 497979,
+    "tier": "6",
+    "t": 8.8
+   },
+   "https://wix.com/search": {
+    "ok": 1,
+    "len": 2751820,
+    "tier": "6",
+    "t": 8.4
+   },
+   "https://easyjet.com/contact": {
+    "ok": 1,
+    "len": 4327204,
+    "tier": "1",
+    "t": 1.5
+   },
+   "https://glassdoor.com": {
+    "ok": 1,
+    "len": 625401,
+    "tier": "10",
+    "t": 25.9
+   },
+   "https://fastly.com/contact": {
+    "ok": 1,
+    "len": 134355,
+    "tier": "1",
+    "t": 1.6
+   },
+   "https://immoweb.be/": {
+    "ok": 1,
+    "len": 617099,
+    "tier": "6",
+    "t": 8.3
+   },
+   "https://amazon.es": {
+    "ok": 1,
+    "len": 853217,
+    "tier": "10",
+    "t": 15.5
+   },
+   "https://stripe.com/fr": {
+    "ok": 1,
+    "len": 448032,
+    "tier": "2",
+    "t": 0.7
+   },
+   "https://zoom.us/products": {
+    "ok": 1,
+    "len": 647803,
+    "tier": "9",
+    "t": 100.4
+   },
+   "https://shein.com/products": {
+    "ok": 1,
+    "len": 2550156,
+    "tier": "6",
+    "t": 9.8
+   },
+   "https://rightmove.co.uk/products": {
+    "ok": 1,
+    "len": 139710,
+    "tier": "1",
+    "t": 1.5
+   },
+   "https://stripe.com": {
+    "ok": 1,
+    "len": 448032,
+    "tier": "2",
+    "t": 0.9
+   },
+   "https://indeed.com/about": {
+    "ok": 1,
+    "len": 221432,
+    "tier": "1",
+    "t": 5.3
+   },
+   "https://whatsapp.com/search": {
+    "ok": 1,
+    "len": 286430,
+    "tier": "9",
+    "t": 97.3
+   },
+   "https://jetblue.com/search": {
+    "ok": 1,
+    "len": 67963,
+    "tier": "2",
+    "t": 1.4
+   },
+   "https://slack.com": {
+    "ok": 1,
+    "len": 260115,
+    "tier": "2",
+    "t": 0.8
+   },
+   "https://immoweb.be": {
+    "ok": 1,
+    "len": 1905617,
+    "tier": "2",
+    "t": 0.9
+   },
+   "https://booking.com/search": {
+    "ok": 1,
+    "len": 86399,
+    "tier": "11",
+    "t": 9.9
+   },
+   "https://cloudflare.com/login": {
+    "ok": 1,
+    "len": 443624,
+    "tier": "2",
+    "t": 0.8
+   },
+   "https://reddit.com/": {
+    "ok": 1,
+    "len": 29450,
+    "tier": "13",
+    "t": 1.0
+   },
+   "https://klm.com/fr": {
+    "ok": 1,
+    "len": 364982,
+    "tier": "10",
+    "t": 27.9
+   },
+   "https://jetblue.com/en": {
+    "ok": 1,
+    "len": 341940,
+    "tier": "9",
+    "t": 40.4
+   },
+   "https://ebay.fr/login": {
+    "ok": 1,
+    "len": 543360,
+    "tier": "6",
+    "t": 19.0
+   },
+   "https://americanairlines.us/": {
+    "ok": 1,
+    "len": 251029,
+    "tier": "6",
+    "t": 7.6
+   },
+   "https://instagram.com/login": {
+    "ok": 1,
+    "len": 623928,
+    "tier": "1",
+    "t": 1.6
+   },
+   "https://ebay.fr/en": {
+    "ok": 1,
+    "len": 418773,
+    "tier": "6",
+    "t": 13.3
+   },
+   "https://laredoute.fr/en": {
+    "ok": 1,
+    "len": 652178,
+    "tier": "9",
+    "t": 35.0
+   },
+   "https://wix.com": {
+    "ok": 1,
+    "len": 2775607,
+    "tier": "6",
+    "t": 7.4
+   },
+   "https://fnac.com/about": {
+    "ok": 0,
+    "len": 0,
+    "tier": "None",
+    "t": 118.6
+   },
+   "https://amazon.fr/": {
+    "ok": 1,
+    "len": 953159,
+    "tier": "10",
+    "t": 22.1
+   },
+   "https://rightmove.co.uk/login": {
+    "ok": 1,
+    "len": 139710,
+    "tier": "1",
+    "t": 1.1
+   },
+   "https://yahoo.com": {
+    "ok": 1,
+    "len": 499554,
+    "tier": "1",
+    "t": 2.0
+   },
+   "https://zendesk.com/contact": {
+    "ok": 1,
+    "len": 648812,
+    "tier": "1",
+    "t": 1.8
+   },
+   "https://united.com": {
+    "ok": 1,
+    "len": 99891,
+    "tier": "1",
+    "t": 1.2
+   },
+   "https://trustpilot.com": {
+    "ok": 1,
+    "len": 313057,
+    "tier": "6",
+    "t": 9.5
+   },
+   "https://twitter.com/": {
+    "ok": 1,
+    "len": 48972,
+    "tier": "1",
+    "t": 1.2
+   },
+   "https://laredoute.fr": {
+    "ok": 1,
+    "len": 652166,
+    "tier": "9",
+    "t": 16.8
+   },
+   "https://expedia.com/fr": {
+    "ok": 1,
+    "len": 526074,
+    "tier": "6",
+    "t": 10.7
+   },
+   "https://zillow.com/products": {
+    "ok": 1,
+    "len": 455020,
+    "tier": "6",
+    "t": 8.6
+   },
+   "https://realtor.com/fr": {
+    "ok": 1,
+    "len": 47352,
+    "tier": "1",
+    "t": 2.0
+   },
+   "https://darty.com/": {
+    "ok": 1,
+    "len": 632067,
+    "tier": "13",
+    "t": 8.5
+   },
+   "https://britishairways.com/": {
+    "ok": 1,
+    "len": 228928,
+    "tier": "2",
+    "t": 1.4
+   },
+   "https://cloudflare-dns.com/": {
+    "ok": 1,
+    "len": 229418,
+    "tier": "1",
+    "t": 1.0
+   },
+   "https://ryanair.com/en": {
+    "ok": 1,
+    "len": 233981,
+    "tier": "13",
+    "t": 1.2
+   },
+   "https://slack.com/contact": {
+    "ok": 1,
+    "len": 89022,
+    "tier": "2",
+    "t": 0.9
+   },
+   "https://airbnb.com/contact": {
+    "ok": 1,
+    "len": 267658,
+    "tier": "6",
+    "t": 13.6
+   },
+   "https://fastly.com": {
+    "ok": 1,
+    "len": 223706,
+    "tier": "1",
+    "t": 1.0
+   },
+   "https://southwest.com/login": {
+    "ok": 1,
+    "len": 100424,
+    "tier": "6",
+    "t": 23.9
+   },
+   "https://wix.com/products": {
+    "ok": 1,
+    "len": 2753930,
+    "tier": "6",
+    "t": 8.5
+   },
+   "https://transavia.com": {
+    "ok": 1,
+    "len": 474601,
+    "tier": "6",
+    "t": 9.1
+   },
+   "https://ebay.de/search": {
+    "ok": 1,
+    "len": 541873,
+    "tier": "6",
+    "t": 9.8
+   },
+   "https://booking.be/en": {
+    "ok": 1,
+    "len": 89245,
+    "tier": "11",
+    "t": 9.7
+   },
+   "https://darty.com/products": {
+    "ok": 1,
+    "len": 632067,
+    "tier": "13",
+    "t": 7.9
+   },
+   "https://reddit.com/products": {
+    "ok": 1,
+    "len": 29450,
+    "tier": "13",
+    "t": 1.2
+   },
+   "https://fnac.com/fr": {
+    "ok": 0,
+    "len": 0,
+    "tier": "None",
+    "t": 128.1
+   },
+   "https://telegram.org/about": {
+    "ok": 1,
+    "len": 20284,
+    "tier": "1",
+    "t": 1.1
+   },
+   "https://easyjet.com/en": {
+    "ok": 1,
+    "len": 4325252,
+    "tier": "1",
+    "t": 1.3
+   },
+   "https://yahoo.com/fr": {
+    "ok": 1,
+    "len": 499871,
+    "tier": "1",
+    "t": 2.2
+   },
+   "https://akamai.com/": {
+    "ok": 1,
+    "len": 230236,
+    "tier": "2",
+    "t": 1.2
+   },
+   "https://zoopla.co.uk/en": {
+    "ok": 1,
+    "len": 112434,
+    "tier": "6",
+    "t": 6.8
+   },
+   "https://pinterest.com/products": {
+    "ok": 1,
+    "len": 1464297,
+    "tier": "1",
+    "t": 1.9
+   },
+   "https://capterra.com/login": {
+    "ok": 1,
+    "len": 207364,
+    "tier": "6",
+    "t": 19.8
+   },
+   "https://reddit.com/search": {
+    "ok": 1,
+    "len": 29450,
+    "tier": "13",
+    "t": 0.8
+   },
+   "https://etsy.com/search": {
+    "ok": 1,
+    "len": 245349,
+    "tier": "6",
+    "t": 9.6
+   },
+   "https://laredoute.fr/": {
+    "ok": 1,
+    "len": 476112,
+    "tier": "6",
+    "t": 7.0
+   },
+   "https://yahoo.com/login": {
+    "ok": 1,
+    "len": 54859,
+    "tier": "1",
+    "t": 1.9
+   },
+   "https://booking.be/about": {
+    "ok": 1,
+    "len": 97470,
+    "tier": "11",
+    "t": 8.0
+   },
+   "https://zoom.us": {
+    "ok": 1,
+    "len": 489432,
+    "tier": "9",
+    "t": 16.9
+   },
+   "https://jetblue.com/": {
+    "ok": 1,
+    "len": 711730,
+    "tier": "6",
+    "t": 8.1
+   },
+   "https://trivago.com/contact": {
+    "ok": 1,
+    "len": 340309,
+    "tier": "2",
+    "t": 0.8
+   },
+   "https://cdiscount.com/search": {
+    "ok": 1,
+    "len": 130395,
+    "tier": "6",
+    "t": 23.3
+   },
+   "https://yahoo.com/products": {
+    "ok": 1,
+    "len": 1477983,
+    "tier": "1",
+    "t": 2.3
+   },
+   "https://discord.com": {
+    "ok": 1,
+    "len": 162712,
+    "tier": "1",
+    "t": 0.9
+   },
+   "https://trivago.com/about": {
+    "ok": 1,
+    "len": 340229,
+    "tier": "2",
+    "t": 0.8
+   },
+   "https://discord.com/": {
+    "ok": 1,
+    "len": 162712,
+    "tier": "1",
+    "t": 0.9
+   },
+   "https://wizzair.com/search": {
+    "ok": 1,
+    "len": 1901234,
+    "tier": "6",
+    "t": 9.4
+   },
+   "https://temu.com/about": {
+    "ok": 1,
+    "len": 1132875,
+    "tier": "9",
+    "t": 28.3
+   },
+   "https://cdiscount.com": {
+    "ok": 1,
+    "len": 70800,
+    "tier": "11",
+    "t": 7.2
+   },
+   "https://etsy.com/": {
+    "ok": 1,
+    "len": 245011,
+    "tier": "6",
+    "t": 8.5
+   },
+   "https://facebook.com/en": {
+    "ok": 1,
+    "len": 389555,
+    "tier": "2",
+    "t": 1.6
+   },
+   "https://yahoo.com/": {
+    "ok": 1,
+    "len": 500165,
+    "tier": "1",
+    "t": 2.0
+   },
+   "https://transavia.com/": {
+    "ok": 1,
+    "len": 476458,
+    "tier": "6",
+    "t": 8.0
+   },
+   "https://outlook.com": {
+    "ok": 1,
+    "len": 18796,
+    "tier": "6",
+    "t": 8.2
+   },
+   "https://southwest.com/en": {
+    "ok": 1,
+    "len": 1121555,
+    "tier": "2",
+    "t": 1.8
+   },
+   "https://trustpilot.com/en": {
+    "ok": 1,
+    "len": 395769,
+    "tier": "6",
+    "t": 7.8
+   },
+   "https://cdiscount.com/fr": {
+    "ok": 1,
+    "len": 133802,
+    "tier": "6",
+    "t": 24.3
+   },
+   "https://emirates.com/contact": {
+    "ok": 1,
+    "len": 787577,
+    "tier": "2",
+    "t": 1.5
+   },
+   "https://linkedin.com/login": {
+    "ok": 1,
+    "len": 55993,
+    "tier": "10",
+    "t": 14.2
+   },
+   "https://shein.com/contact": {
+    "ok": 1,
+    "len": 2572963,
+    "tier": "6",
+    "t": 11.6
+   },
+   "https://temu.com/": {
+    "ok": 1,
+    "len": 725125,
+    "tier": "6",
+    "t": 28.0
+   },
+   "https://netflix.com/products": {
+    "ok": 1,
+    "len": 23465,
+    "tier": "1",
+    "t": 1.2
+   },
+   "https://instagram.com/fr": {
+    "ok": 1,
+    "len": 623933,
+    "tier": "1",
+    "t": 1.5
+   },
+   "https://zillow.com/fr": {
+    "ok": 1,
+    "len": 778338,
+    "tier": "6",
+    "t": 10.3
+   },
+   "https://immoweb.be/about": {
+    "ok": 1,
+    "len": 248732,
+    "tier": "6",
+    "t": 9.6
+   },
+   "https://laredoute.fr/about": {
+    "ok": 1,
+    "len": 652193,
+    "tier": "9",
+    "t": 34.9
+   },
+   "https://laredoute.fr/fr": {
+    "ok": 1,
+    "len": 652168,
+    "tier": "9",
+    "t": 74.8
+   },
+   "https://capterra.com/": {
+    "ok": 1,
+    "len": 878405,
+    "tier": "6",
+    "t": 8.7
+   },
+   "https://outlook.com/search": {
+    "ok": 1,
+    "len": 185168,
+    "tier": "9",
+    "t": 24.7
+   },
+   "https://glassdoor.com/contact": {
+    "ok": 1,
+    "len": 327481,
+    "tier": "6",
+    "t": 14.8
+   },
+   "https://www.cloudflare.com": {
+    "ok": 1,
+    "len": 1374963,
+    "tier": "2",
+    "t": 0.6
+   },
+   "https://www.g2.com": {
+    "ok": 1,
+    "len": 1007530,
+    "tier": "9",
+    "t": 17.2
+   },
+   "https://www.zillow.com": {
+    "ok": 1,
+    "len": 458982,
+    "tier": "6",
+    "t": 7.3
+   },
+   "https://www.reddit.com": {
+    "ok": 1,
+    "len": 29450,
+    "tier": "13",
+    "t": 1.3
+   },
+   "https://www.pinterest.com": {
+    "ok": 1,
+    "len": 1390626,
+    "tier": "1",
+    "t": 1.5
+   },
+   "https://www.udemy.com": {
+    "ok": 1,
+    "len": 726560,
+    "tier": "9",
+    "t": 17.0
+   },
+   "https://www.coursera.org": {
+    "ok": 1,
+    "len": 795383,
+    "tier": "1",
+    "t": 1.7
+   },
+   "https://www.medium.com": {
+    "ok": 1,
+    "len": 319081,
+    "tier": "9",
+    "t": 16.8
+   },
+   "https://www.substack.com": {
+    "ok": 1,
+    "len": 207006,
+    "tier": "6",
+    "t": 8.7
+   },
+   "https://www.notion.so": {
+    "ok": 1,
+    "len": 299162,
+    "tier": "1",
+    "t": 1.0
+   },
+   "https://www.leboncoin.fr": {
+    "ok": 1,
+    "len": 426022,
+    "tier": "2",
+    "t": 0.5
+   },
+   "https://www.laredoute.fr": {
+    "ok": 1,
+    "len": 651851,
+    "tier": "9",
+    "t": 34.6
+   },
+   "https://www.vinted.fr": {
+    "ok": 1,
+    "len": 1884780,
+    "tier": "1",
+    "t": 1.2
+   },
+   "https://www.etsy.com": {
+    "ok": 0,
+    "len": 0,
+    "tier": "None",
+    "t": 155.4
+   },
+   "https://www.zalando.fr": {
+    "ok": 1,
+    "len": 559913,
+    "tier": "2",
+    "t": 0.8
+   },
+   "https://www.asos.com": {
+    "ok": 1,
+    "len": 363801,
+    "tier": "1",
+    "t": 0.9
+   },
+   "https://www.showroomprive.com": {
+    "ok": 1,
+    "len": 131763,
+    "tier": "1",
+    "t": 0.9
+   },
+   "https://www.fnac.com": {
+    "ok": 1,
+    "len": 612173,
+    "tier": "10",
+    "t": 132.3
+   },
+   "https://www.darty.com": {
+    "ok": 1,
+    "len": 632067,
+    "tier": "13",
+    "t": 11.6
+   },
+   "https://www.cdiscount.com": {
+    "ok": 1,
+    "len": 845197,
+    "tier": "6",
+    "t": 7.8
+   },
+   "https://www.ebay.fr": {
+    "ok": 1,
+    "len": 17042,
+    "tier": "6",
+    "t": 8.5
+   },
+   "https://www.airbnb.fr": {
+    "ok": 1,
+    "len": 629447,
+    "tier": "1",
+    "t": 6.8
+   },
+   "https://www.sony.com": {
+    "ok": 1,
+    "len": 83492,
+    "tier": "1",
+    "t": 1.2
+   },
+   "https://www.sephora.fr": {
+    "ok": 1,
+    "len": 902584,
+    "tier": "6",
+    "t": 9.1
+   },
+   "https://www.leroymerlin.fr": {
+    "ok": 1,
+    "len": 615271,
+    "tier": "6",
+    "t": 8.2
+   },
+   "https://www.castorama.fr": {
+    "ok": 1,
+    "len": 1218509,
+    "tier": "1",
+    "t": 1.1
+   },
+   "https://www.linkedin.com": {
+    "ok": 1,
+    "len": 163972,
+    "tier": "6",
+    "t": 10.6
+   },
+   "https://www.x.com": {
+    "ok": 1,
+    "len": 48972,
+    "tier": "1",
+    "t": 1.4
+   },
+   "https://www.instagram.com": {
+    "ok": 1,
+    "len": 624520,
+    "tier": "1",
+    "t": 1.1
+   },
+   "https://www.facebook.com": {
+    "ok": 1,
+    "len": 394481,
+    "tier": "2",
+    "t": 2.6
+   },
+   "https://www.booking.com": {
+    "ok": 1,
+    "len": 96355,
+    "tier": "11",
+    "t": 1.3
+   },
+   "https://www.tripadvisor.fr": {
+    "ok": 1,
+    "len": 335310,
+    "tier": "2",
+    "t": 0.8
+   },
+   "https://www.expedia.fr": {
+    "ok": 1,
+    "len": 516517,
+    "tier": "6",
+    "t": 9.7
+   },
+   "https://www.skyscanner.fr": {
+    "ok": 1,
+    "len": 236111,
+    "tier": "6",
+    "t": 7.5
+   },
+   "https://www.kayak.fr": {
+    "ok": 1,
+    "len": 1707750,
+    "tier": "1",
+    "t": 1.3
+   },
+   "https://www.momondo.fr": {
+    "ok": 1,
+    "len": 1422319,
+    "tier": "1",
+    "t": 1.6
+   },
+   "https://www.opodo.fr": {
+    "ok": 1,
+    "len": 104301,
+    "tier": "1",
+    "t": 1.1
+   },
+   "https://www.trivago.fr": {
+    "ok": 1,
+    "len": 340211,
+    "tier": "2",
+    "t": 0.7
+   },
+   "https://www.lastminute.com": {
+    "ok": 1,
+    "len": 839370,
+    "tier": "6",
+    "t": 7.3
+   },
+   "https://www.cheapflights.com": {
+    "ok": 1,
+    "len": 547412,
+    "tier": "1",
+    "t": 1.3
+   },
+   "https://www.gov.uk": {
+    "ok": 1,
+    "len": 85520,
+    "tier": "1",
+    "t": 0.9
+   },
+   "https://www.homedepot.com": {
+    "ok": 1,
+    "len": 20054,
+    "tier": "11",
+    "t": 1.1
+   },
+   "https://www.athletic.net": {
+    "ok": 1,
+    "len": 27261,
+    "tier": "2",
+    "t": 0.7
+   },
+   "https://www.seatgeek.com": {
+    "ok": 1,
+    "len": 845702,
+    "tier": "6",
+    "t": 8.4
+   },
+   "https://anubis.techaro.lol": {
+    "ok": 1,
+    "len": 16585,
+    "tier": "6",
+    "t": 8.4
+   },
+   "https://anubis.techaro.lol/docs": {
+    "ok": 1,
+    "len": 35235,
+    "tier": "6",
+    "t": 9.9
+   }
+  },
+  "B": {
+   "https://booking.be/login": {
+    "ok": 1,
+    "len": 972239,
+    "tier": "t9",
+    "t": 21.6
+   },
+   "https://netflix.com/login": {
+    "ok": 1,
+    "len": 803505,
+    "tier": "t9",
+    "t": 22.0
+   },
+   "https://shopify.com/about": {
+    "ok": 1,
+    "len": 824573,
+    "tier": "t9",
+    "t": 21.5
+   },
+   "https://booking.com/en": {
+    "ok": 1,
+    "len": 1006676,
+    "tier": "t9",
+    "t": 21.7
+   },
+   "https://linkedin.com/about": {
+    "ok": 1,
+    "len": 497976,
+    "tier": "t9",
+    "t": 21.5
+   },
+   "https://wix.com/search": {
+    "ok": 1,
+    "len": 2533066,
+    "tier": "t9",
+    "t": 21.9
+   },
+   "https://easyjet.com/contact": {
+    "ok": 1,
+    "len": 4361013,
+    "tier": "t9",
+    "t": 22.3
+   },
+   "https://glassdoor.com": {
+    "ok": 1,
+    "len": 816267,
+    "tier": "t9",
+    "t": 22.2
+   },
+   "https://fastly.com/contact": {
+    "ok": 1,
+    "len": 322543,
+    "tier": "t9",
+    "t": 21.4
+   },
+   "https://immoweb.be/": {
+    "ok": 1,
+    "len": 638929,
+    "tier": "t9",
+    "t": 21.7
+   },
+   "https://amazon.es": {
+    "ok": 1,
+    "len": 1519904,
+    "tier": "t9",
+    "t": 43.3
+   },
+   "https://stripe.com/fr": {
+    "ok": 1,
+    "len": 554587,
+    "tier": "t9",
+    "t": 21.3
+   },
+   "https://zoom.us/products": {
+    "ok": 1,
+    "len": 647803,
+    "tier": "t9",
+    "t": 21.5
+   },
+   "https://shein.com/products": {
+    "ok": 1,
+    "len": 2684425,
+    "tier": "t9",
+    "t": 23.1
+   },
+   "https://rightmove.co.uk/products": {
+    "ok": 1,
+    "len": 209255,
+    "tier": "t9",
+    "t": 21.3
+   },
+   "https://stripe.com": {
+    "ok": 1,
+    "len": 554608,
+    "tier": "t9",
+    "t": 21.6
+   },
+   "https://indeed.com/about": {
+    "ok": 1,
+    "len": 289622,
+    "tier": "t9",
+    "t": 21.3
+   },
+   "https://whatsapp.com/search": {
+    "ok": 1,
+    "len": 286461,
+    "tier": "t9",
+    "t": 22.2
+   },
+   "https://jetblue.com/search": {
+    "ok": 1,
+    "len": 271076,
+    "tier": "t9",
+    "t": 22.0
+   },
+   "https://slack.com": {
+    "ok": 1,
+    "len": 420036,
+    "tier": "t9",
+    "t": 21.5
+   },
+   "https://immoweb.be": {
+    "ok": 1,
+    "len": 638929,
+    "tier": "t9",
+    "t": 21.6
+   },
+   "https://booking.com/search": {
+    "ok": 1,
+    "len": 966502,
+    "tier": "t9",
+    "t": 21.5
+   },
+   "https://cloudflare.com/login": {
+    "ok": 1,
+    "len": 528539,
+    "tier": "t9",
+    "t": 21.5
+   },
+   "https://reddit.com/": {
+    "ok": 1,
+    "len": 190359,
+    "tier": "t9",
+    "t": 21.2
+   },
+   "https://klm.com/fr": {
+    "ok": 1,
+    "len": 627793,
+    "tier": "t9",
+    "t": 25.1
+   },
+   "https://jetblue.com/en": {
+    "ok": 1,
+    "len": 368444,
+    "tier": "t9",
+    "t": 22.1
+   },
+   "https://ebay.fr/login": {
+    "ok": 1,
+    "len": 516652,
+    "tier": "t9",
+    "t": 23.0
+   },
+   "https://americanairlines.us/": {
+    "ok": 1,
+    "len": 247016,
+    "tier": "t9",
+    "t": 21.3
+   },
+   "https://instagram.com/login": {
+    "ok": 1,
+    "len": 570982,
+    "tier": "t9",
+    "t": 21.4
+   },
+   "https://ebay.fr/en": {
+    "ok": 1,
+    "len": 516648,
+    "tier": "t9",
+    "t": 23.1
+   },
+   "https://laredoute.fr/en": {
+    "ok": 1,
+    "len": 652177,
+    "tier": "t9",
+    "t": 21.2
+   },
+   "https://wix.com": {
+    "ok": 1,
+    "len": 2776430,
+    "tier": "t9",
+    "t": 24.3
+   },
+   "https://fnac.com/about": {
+    "ok": 0,
+    "len": 1475,
+    "tier": "t9",
+    "t": 66.6
+   },
+   "https://amazon.fr/": {
+    "ok": 1,
+    "len": 1699315,
+    "tier": "t9",
+    "t": 43.2
+   },
+   "https://rightmove.co.uk/login": {
+    "ok": 1,
+    "len": 209251,
+    "tier": "t9",
+    "t": 21.2
+   },
+   "https://yahoo.com": {
+    "ok": 1,
+    "len": 900074,
+    "tier": "t9",
+    "t": 22.2
+   },
+   "https://zendesk.com/contact": {
+    "ok": 1,
+    "len": 588823,
+    "tier": "t9",
+    "t": 22.4
+   },
+   "https://united.com": {
+    "ok": 1,
+    "len": 4099432,
+    "tier": "t9",
+    "t": 24.8
+   },
+   "https://trustpilot.com": {
+    "ok": 1,
+    "len": 375746,
+    "tier": "t9",
+    "t": 23.0
+   },
+   "https://twitter.com/": {
+    "ok": 1,
+    "len": 112763,
+    "tier": "t9",
+    "t": 21.6
+   },
+   "https://laredoute.fr": {
+    "ok": 1,
+    "len": 652169,
+    "tier": "t9",
+    "t": 21.2
+   },
+   "https://expedia.com/fr": {
+    "ok": 1,
+    "len": 123287,
+    "tier": "t9",
+    "t": 21.6
+   },
+   "https://zillow.com/products": {
+    "ok": 1,
+    "len": 447528,
+    "tier": "t9",
+    "t": 45.7
+   },
+   "https://realtor.com/fr": {
+    "ok": 0,
+    "len": 48438,
+    "tier": "t9",
+    "t": 67.6
+   },
+   "https://darty.com/": {
+    "ok": 0,
+    "len": 1755,
+    "tier": "t9",
+    "t": 67.2
+   },
+   "https://britishairways.com/": {
+    "ok": 1,
+    "len": 461975,
+    "tier": "t9",
+    "t": 21.9
+   },
+   "https://cloudflare-dns.com/": {
+    "ok": 1,
+    "len": 234156,
+    "tier": "t9",
+    "t": 21.2
+   },
+   "https://ryanair.com/en": {
+    "ok": 1,
+    "len": 412710,
+    "tier": "t9",
+    "t": 21.3
+   },
+   "https://slack.com/contact": {
+    "ok": 1,
+    "len": 222177,
+    "tier": "t9",
+    "t": 21.5
+   },
+   "https://airbnb.com/contact": {
+    "ok": 1,
+    "len": 269145,
+    "tier": "t9",
+    "t": 22.2
+   },
+   "https://fastly.com": {
+    "ok": 1,
+    "len": 365366,
+    "tier": "t9",
+    "t": 21.8
+   },
+   "https://southwest.com/login": {
+    "ok": 1,
+    "len": 237169,
+    "tier": "t9",
+    "t": 23.1
+   },
+   "https://wix.com/products": {
+    "ok": 1,
+    "len": 2533066,
+    "tier": "t9",
+    "t": 21.7
+   },
+   "https://transavia.com": {
+    "ok": 0,
+    "len": 64429,
+    "tier": "t9",
+    "t": 68.0
+   },
+   "https://ebay.de/search": {
+    "ok": 1,
+    "len": 515168,
+    "tier": "t9",
+    "t": 23.0
+   },
+   "https://booking.be/en": {
+    "ok": 1,
+    "len": 960886,
+    "tier": "t9",
+    "t": 21.4
+   },
+   "https://darty.com/products": {
+    "ok": 0,
+    "len": 1763,
+    "tier": "t9",
+    "t": 66.9
+   },
+   "https://reddit.com/products": {
+    "ok": 1,
+    "len": 190359,
+    "tier": "t9",
+    "t": 21.2
+   },
+   "https://fnac.com/fr": {
+    "ok": 0,
+    "len": 1472,
+    "tier": "t9",
+    "t": 66.8
+   },
+   "https://telegram.org/about": {
+    "ok": 0,
+    "len": 20000,
+    "tier": "t9",
+    "t": 67.3
+   },
+   "https://easyjet.com/en": {
+    "ok": 1,
+    "len": 4362108,
+    "tier": "t9",
+    "t": 22.2
+   },
+   "https://yahoo.com/fr": {
+    "ok": 1,
+    "len": 714837,
+    "tier": "t9",
+    "t": 22.2
+   },
+   "https://akamai.com/": {
+    "ok": 1,
+    "len": 386998,
+    "tier": "t9",
+    "t": 21.8
+   },
+   "https://zoopla.co.uk/en": {
+    "ok": 1,
+    "len": 116081,
+    "tier": "t9",
+    "t": 43.7
+   },
+   "https://pinterest.com/products": {
+    "ok": 1,
+    "len": 1481956,
+    "tier": "t9",
+    "t": 22.5
+   },
+   "https://capterra.com/login": {
+    "ok": 1,
+    "len": 220362,
+    "tier": "t9",
+    "t": 21.6
+   },
+   "https://reddit.com/search": {
+    "ok": 1,
+    "len": 189954,
+    "tier": "t9",
+    "t": 21.1
+   },
+   "https://etsy.com/search": {
+    "ok": 0,
+    "len": 1494,
+    "tier": "t9",
+    "t": 67.0
+   },
+   "https://laredoute.fr/": {
+    "ok": 1,
+    "len": 652169,
+    "tier": "t9",
+    "t": 21.4
+   },
+   "https://yahoo.com/login": {
+    "ok": 0,
+    "len": 72039,
+    "tier": "t9",
+    "t": 68.6
+   },
+   "https://booking.be/about": {
+    "ok": 1,
+    "len": 970647,
+    "tier": "t9",
+    "t": 21.5
+   },
+   "https://zoom.us": {
+    "ok": 1,
+    "len": 429348,
+    "tier": "t9",
+    "t": 21.6
+   },
+   "https://jetblue.com/": {
+    "ok": 1,
+    "len": 735825,
+    "tier": "t9",
+    "t": 22.0
+   },
+   "https://trivago.com/contact": {
+    "ok": 1,
+    "len": 366726,
+    "tier": "t9",
+    "t": 21.6
+   },
+   "https://cdiscount.com/search": {
+    "ok": 1,
+    "len": 135296,
+    "tier": "t9",
+    "t": 21.3
+   },
+   "https://yahoo.com/products": {
+    "ok": 1,
+    "len": 1646106,
+    "tier": "t9",
+    "t": 23.5
+   },
+   "https://discord.com": {
+    "ok": 1,
+    "len": 180999,
+    "tier": "t9",
+    "t": 21.2
+   },
+   "https://trivago.com/about": {
+    "ok": 1,
+    "len": 375178,
+    "tier": "t9",
+    "t": 21.6
+   },
+   "https://discord.com/": {
+    "ok": 1,
+    "len": 180937,
+    "tier": "t9",
+    "t": 21.1
+   },
+   "https://wizzair.com/search": {
+    "ok": 1,
+    "len": 1909068,
+    "tier": "t9",
+    "t": 21.9
+   },
+   "https://temu.com/about": {
+    "ok": 1,
+    "len": 207972,
+    "tier": "t9",
+    "t": 21.4
+   },
+   "https://cdiscount.com": {
+    "ok": 1,
+    "len": 838881,
+    "tier": "t9",
+    "t": 21.4
+   },
+   "https://etsy.com/": {
+    "ok": 0,
+    "len": 1488,
+    "tier": "t9",
+    "t": 66.6
+   },
+   "https://facebook.com/en": {
+    "ok": 1,
+    "len": 396476,
+    "tier": "t9",
+    "t": 21.5
+   },
+   "https://yahoo.com/": {
+    "ok": 1,
+    "len": 716265,
+    "tier": "t9",
+    "t": 22.1
+   },
+   "https://transavia.com/": {
+    "ok": 0,
+    "len": 64349,
+    "tier": "t9",
+    "t": 67.7
+   },
+   "https://outlook.com": {
+    "ok": 1,
+    "len": 982365,
+    "tier": "t9",
+    "t": 36.6
+   },
+   "https://southwest.com/en": {
+    "ok": 1,
+    "len": 1425195,
+    "tier": "t9",
+    "t": 25.2
+   },
+   "https://trustpilot.com/en": {
+    "ok": 1,
+    "len": 461240,
+    "tier": "t9",
+    "t": 21.3
+   },
+   "https://cdiscount.com/fr": {
+    "ok": 1,
+    "len": 135264,
+    "tier": "t9",
+    "t": 21.3
+   },
+   "https://emirates.com/contact": {
+    "ok": 1,
+    "len": 788060,
+    "tier": "t9",
+    "t": 22.1
+   },
+   "https://linkedin.com/login": {
+    "ok": 0,
+    "len": 61970,
+    "tier": "t9",
+    "t": 70.8
+   },
+   "https://shein.com/contact": {
+    "ok": 1,
+    "len": 2690457,
+    "tier": "t9",
+    "t": 22.9
+   },
+   "https://temu.com/": {
+    "ok": 1,
+    "len": 223604,
+    "tier": "t9",
+    "t": 21.2
+   },
+   "https://netflix.com/products": {
+    "ok": 0,
+    "len": 23595,
+    "tier": "t9",
+    "t": 67.0
+   },
+   "https://instagram.com/fr": {
+    "ok": 1,
+    "len": 570876,
+    "tier": "t9",
+    "t": 21.4
+   },
+   "https://zillow.com/fr": {
+    "ok": 1,
+    "len": 1058411,
+    "tier": "t9",
+    "t": 46.1
+   },
+   "https://immoweb.be/about": {
+    "ok": 1,
+    "len": 281905,
+    "tier": "t9",
+    "t": 21.3
+   },
+   "https://laredoute.fr/about": {
+    "ok": 1,
+    "len": 652193,
+    "tier": "t9",
+    "t": 21.3
+   },
+   "https://laredoute.fr/fr": {
+    "ok": 1,
+    "len": 652175,
+    "tier": "t9",
+    "t": 21.2
+   },
+   "https://capterra.com/": {
+    "ok": 1,
+    "len": 973141,
+    "tier": "t9",
+    "t": 21.8
+   },
+   "https://outlook.com/search": {
+    "ok": 1,
+    "len": 185168,
+    "tier": "t9",
+    "t": 9.1
+   },
+   "https://glassdoor.com/contact": {
+    "ok": 1,
+    "len": 386943,
+    "tier": "t9",
+    "t": 21.3
+   },
+   "https://www.cloudflare.com": {
+    "ok": 1,
+    "len": 1588491,
+    "tier": "t9",
+    "t": 21.5
+   },
+   "https://www.g2.com": {
+    "ok": 0,
+    "len": 1476,
+    "tier": "t9",
+    "t": 66.3
+   },
+   "https://www.zillow.com": {
+    "ok": 1,
+    "len": 504364,
+    "tier": "t9",
+    "t": 44.2
+   },
+   "https://www.reddit.com": {
+    "ok": 1,
+    "len": 190359,
+    "tier": "t9",
+    "t": 20.9
+   },
+   "https://www.pinterest.com": {
+    "ok": 1,
+    "len": 1489054,
+    "tier": "t9",
+    "t": 21.9
+   },
+   "https://www.udemy.com": {
+    "ok": 1,
+    "len": 738976,
+    "tier": "t9",
+    "t": 21.5
+   },
+   "https://www.coursera.org": {
+    "ok": 1,
+    "len": 1044217,
+    "tier": "t9",
+    "t": 21.5
+   },
+   "https://www.medium.com": {
+    "ok": 1,
+    "len": 319081,
+    "tier": "t9",
+    "t": 21.2
+   },
+   "https://www.substack.com": {
+    "ok": 1,
+    "len": 114364,
+    "tier": "t9",
+    "t": 22.0
+   },
+   "https://www.notion.so": {
+    "ok": 1,
+    "len": 350754,
+    "tier": "t9",
+    "t": 21.7
+   },
+   "https://www.leboncoin.fr": {
+    "ok": 1,
+    "len": 853646,
+    "tier": "t9",
+    "t": 21.2
+   },
+   "https://www.laredoute.fr": {
+    "ok": 1,
+    "len": 652168,
+    "tier": "t9",
+    "t": 21.2
+   },
+   "https://www.vinted.fr": {
+    "ok": 1,
+    "len": 1969273,
+    "tier": "t9",
+    "t": 22.5
+   },
+   "https://www.etsy.com": {
+    "ok": 0,
+    "len": 1488,
+    "tier": "t9",
+    "t": 66.5
+   },
+   "https://www.zalando.fr": {
+    "ok": 1,
+    "len": 180514,
+    "tier": "t9",
+    "t": 21.4
+   },
+   "https://www.asos.com": {
+    "ok": 1,
+    "len": 638823,
+    "tier": "t9",
+    "t": 21.4
+   },
+   "https://www.showroomprive.com": {
+    "ok": 1,
+    "len": 353670,
+    "tier": "t9",
+    "t": 21.4
+   },
+   "https://www.fnac.com": {
+    "ok": 0,
+    "len": 1474,
+    "tier": "t9",
+    "t": 66.5
+   },
+   "https://www.darty.com": {
+    "ok": 0,
+    "len": 1755,
+    "tier": "t9",
+    "t": 66.9
+   },
+   "https://www.cdiscount.com": {
+    "ok": 1,
+    "len": 838880,
+    "tier": "t9",
+    "t": 21.2
+   },
+   "https://www.ebay.fr": {
+    "ok": 1,
+    "len": 1190547,
+    "tier": "t9",
+    "t": 44.8
+   },
+   "https://www.airbnb.fr": {
+    "ok": 1,
+    "len": 1072460,
+    "tier": "t9",
+    "t": 21.6
+   },
+   "https://www.sony.com": {
+    "ok": 1,
+    "len": 369881,
+    "tier": "t9",
+    "t": 21.6
+   },
+   "https://www.sephora.fr": {
+    "ok": 1,
+    "len": 1444143,
+    "tier": "t9",
+    "t": 21.5
+   },
+   "https://www.leroymerlin.fr": {
+    "ok": 0,
+    "len": 1474,
+    "tier": "t9",
+    "t": 66.4
+   },
+   "https://www.castorama.fr": {
+    "ok": 1,
+    "len": 1282720,
+    "tier": "t9",
+    "t": 21.4
+   },
+   "https://www.linkedin.com": {
+    "ok": 1,
+    "len": 161038,
+    "tier": "t9",
+    "t": 21.3
+   },
+   "https://www.x.com": {
+    "ok": 1,
+    "len": 112763,
+    "tier": "t9",
+    "t": 21.8
+   },
+   "https://www.instagram.com": {
+    "ok": 1,
+    "len": 561068,
+    "tier": "t9",
+    "t": 21.4
+   },
+   "https://www.facebook.com": {
+    "ok": 1,
+    "len": 401562,
+    "tier": "t9",
+    "t": 21.3
+   },
+   "https://www.booking.com": {
+    "ok": 1,
+    "len": 1001100,
+    "tier": "t9",
+    "t": 21.3
+   },
+   "https://www.tripadvisor.fr": {
+    "ok": 1,
+    "len": 407840,
+    "tier": "t9",
+    "t": 21.4
+   },
+   "https://www.expedia.fr": {
+    "ok": 1,
+    "len": 123303,
+    "tier": "t9",
+    "t": 21.3
+   },
+   "https://www.skyscanner.fr": {
+    "ok": 1,
+    "len": 917025,
+    "tier": "t9",
+    "t": 21.5
+   },
+   "https://www.kayak.fr": {
+    "ok": 1,
+    "len": 1745368,
+    "tier": "t9",
+    "t": 22.1
+   },
+   "https://www.momondo.fr": {
+    "ok": 1,
+    "len": 1460490,
+    "tier": "t9",
+    "t": 21.7
+   },
+   "https://www.opodo.fr": {
+    "ok": 1,
+    "len": 289752,
+    "tier": "t9",
+    "t": 21.5
+   },
+   "https://www.trivago.fr": {
+    "ok": 1,
+    "len": 378663,
+    "tier": "t9",
+    "t": 21.2
+   },
+   "https://www.lastminute.com": {
+    "ok": 1,
+    "len": 923573,
+    "tier": "t9",
+    "t": 21.5
+   },
+   "https://www.cheapflights.com": {
+    "ok": 1,
+    "len": 563907,
+    "tier": "t9",
+    "t": 21.4
+   },
+   "https://www.gov.uk": {
+    "ok": 1,
+    "len": 100420,
+    "tier": "t9",
+    "t": 21.1
+   },
+   "https://www.homedepot.com": {
+    "ok": 0,
+    "len": 295,
+    "tier": "t9",
+    "t": 66.4
+   },
+   "https://www.athletic.net": {
+    "ok": 0,
+    "len": 51776,
+    "tier": "t9",
+    "t": 68.1
+   },
+   "https://www.seatgeek.com": {
+    "ok": 1,
+    "len": 939596,
+    "tier": "t9",
+    "t": 22.7
+   },
+   "https://anubis.techaro.lol": {
+    "ok": 0,
+    "len": 15565,
+    "tier": "t9",
+    "t": 67.3
+   },
+   "https://anubis.techaro.lol/docs": {
+    "ok": 0,
+    "len": 35235,
+    "tier": "t9",
+    "t": 67.5
+   }
+  },
+  "C": {
+   "https://booking.be/login": {
+    "ok": 0,
+    "len": 8859,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://netflix.com/login": {
+    "ok": 1,
+    "len": 607349,
+    "tier": "curl",
+    "t": 1.3
+   },
+   "https://shopify.com/about": {
+    "ok": 1,
+    "len": 756523,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://booking.com/en": {
+    "ok": 0,
+    "len": 8864,
+    "tier": "curl",
+    "t": 0.8
+   },
+   "https://linkedin.com/about": {
+    "ok": 0,
+    "len": 364780,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://wix.com/search": {
+    "ok": 0,
+    "len": 3036,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://easyjet.com/contact": {
+    "ok": 1,
+    "len": 4470543,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://glassdoor.com": {
+    "ok": 0,
+    "len": 11856,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://fastly.com/contact": {
+    "ok": 1,
+    "len": 134355,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://immoweb.be/": {
+    "ok": 1,
+    "len": 1865176,
+    "tier": "curl",
+    "t": 0.8
+   },
+   "https://amazon.es": {
+    "ok": 0,
+    "len": 2007,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://stripe.com/fr": {
+    "ok": 1,
+    "len": 448032,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://zoom.us/products": {
+    "ok": 0,
+    "len": 525809,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://shein.com/products": {
+    "ok": 0,
+    "len": 364135,
+    "tier": "curl",
+    "t": 1.6
+   },
+   "https://rightmove.co.uk/products": {
+    "ok": 0,
+    "len": 425,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://stripe.com": {
+    "ok": 1,
+    "len": 443643,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://indeed.com/about": {
+    "ok": 0,
+    "len": 27840,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://whatsapp.com/search": {
+    "ok": 0,
+    "len": 245917,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://jetblue.com/search": {
+    "ok": 1,
+    "len": 67963,
+    "tier": "curl",
+    "t": 1.2
+   },
+   "https://slack.com": {
+    "ok": 1,
+    "len": 250996,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://immoweb.be": {
+    "ok": 1,
+    "len": 1865176,
+    "tier": "curl",
+    "t": 0.8
+   },
+   "https://booking.com/search": {
+    "ok": 0,
+    "len": 8864,
+    "tier": "curl",
+    "t": 0.8
+   },
+   "https://cloudflare.com/login": {
+    "ok": 1,
+    "len": 443624,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://reddit.com/": {
+    "ok": 1,
+    "len": 166949,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://klm.com/fr": {
+    "ok": 0,
+    "len": 2704,
+    "tier": "curl",
+    "t": 1.0
+   },
+   "https://jetblue.com/en": {
+    "ok": 0,
+    "len": 67963,
+    "tier": "curl",
+    "t": 1.1
+   },
+   "https://ebay.fr/login": {
+    "ok": 0,
+    "len": 144722,
+    "tier": "curl",
+    "t": 4.1
+   },
+   "https://americanairlines.us/": {
+    "ok": 0,
+    "len": 114,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://instagram.com/login": {
+    "ok": 1,
+    "len": 621738,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://ebay.fr/en": {
+    "ok": 0,
+    "len": 144722,
+    "tier": "curl",
+    "t": 2.3
+   },
+   "https://laredoute.fr/en": {
+    "ok": 0,
+    "len": 651575,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://wix.com": {
+    "ok": 1,
+    "len": 2742759,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://fnac.com/about": {
+    "ok": 0,
+    "len": 770,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://amazon.fr/": {
+    "ok": 0,
+    "len": 2007,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://rightmove.co.uk/login": {
+    "ok": 0,
+    "len": 425,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://yahoo.com": {
+    "ok": 1,
+    "len": 626515,
+    "tier": "curl",
+    "t": 1.3
+   },
+   "https://zendesk.com/contact": {
+    "ok": 1,
+    "len": 648812,
+    "tier": "curl",
+    "t": 1.2
+   },
+   "https://united.com": {
+    "ok": 1,
+    "len": 99888,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://trustpilot.com": {
+    "ok": 0,
+    "len": 991,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://twitter.com/": {
+    "ok": 1,
+    "len": 48977,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://laredoute.fr": {
+    "ok": 0,
+    "len": 651577,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://expedia.com/fr": {
+    "ok": 0,
+    "len": 246,
+    "tier": "curl",
+    "t": 1.2
+   },
+   "https://zillow.com/products": {
+    "ok": 0,
+    "len": 5800,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://realtor.com/fr": {
+    "ok": 1,
+    "len": 47352,
+    "tier": "curl",
+    "t": 1.3
+   },
+   "https://darty.com/": {
+    "ok": 0,
+    "len": 1046,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://britishairways.com/": {
+    "ok": 1,
+    "len": 230550,
+    "tier": "curl",
+    "t": 1.1
+   },
+   "https://cloudflare-dns.com/": {
+    "ok": 1,
+    "len": 229418,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://ryanair.com/en": {
+    "ok": 0,
+    "len": 4743,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://slack.com/contact": {
+    "ok": 1,
+    "len": 82325,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://airbnb.com/contact": {
+    "ok": 1,
+    "len": 337095,
+    "tier": "curl",
+    "t": 2.6
+   },
+   "https://fastly.com": {
+    "ok": 1,
+    "len": 223706,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://southwest.com/login": {
+    "ok": 0,
+    "len": 9116,
+    "tier": "curl",
+    "t": 2.1
+   },
+   "https://wix.com/products": {
+    "ok": 0,
+    "len": 3036,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://transavia.com": {
+    "ok": 1,
+    "len": 29148,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://ebay.de/search": {
+    "ok": 0,
+    "len": 143938,
+    "tier": "curl",
+    "t": 2.6
+   },
+   "https://booking.be/en": {
+    "ok": 0,
+    "len": 8849,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://darty.com/products": {
+    "ok": 0,
+    "len": 1046,
+    "tier": "curl",
+    "t": 0.8
+   },
+   "https://reddit.com/products": {
+    "ok": 1,
+    "len": 166957,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://fnac.com/fr": {
+    "ok": 0,
+    "len": 770,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://telegram.org/about": {
+    "ok": 1,
+    "len": 19922,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://easyjet.com/en": {
+    "ok": 1,
+    "len": 4470543,
+    "tier": "curl",
+    "t": 1.1
+   },
+   "https://yahoo.com/fr": {
+    "ok": 1,
+    "len": 499731,
+    "tier": "curl",
+    "t": 1.4
+   },
+   "https://akamai.com/": {
+    "ok": 1,
+    "len": 230242,
+    "tier": "curl",
+    "t": 1.1
+   },
+   "https://zoopla.co.uk/en": {
+    "ok": 0,
+    "len": 5804,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://pinterest.com/products": {
+    "ok": 1,
+    "len": 1452701,
+    "tier": "curl",
+    "t": 1.3
+   },
+   "https://capterra.com/login": {
+    "ok": 0,
+    "len": 5662,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://reddit.com/search": {
+    "ok": 1,
+    "len": 166955,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://etsy.com/search": {
+    "ok": 0,
+    "len": 779,
+    "tier": "curl",
+    "t": 0.8
+   },
+   "https://laredoute.fr/": {
+    "ok": 0,
+    "len": 651562,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://yahoo.com/login": {
+    "ok": 1,
+    "len": 54150,
+    "tier": "curl",
+    "t": 1.2
+   },
+   "https://booking.be/about": {
+    "ok": 0,
+    "len": 8859,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://zoom.us": {
+    "ok": 1,
+    "len": 344214,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://jetblue.com/": {
+    "ok": 1,
+    "len": 699515,
+    "tier": "curl",
+    "t": 1.1
+   },
+   "https://trivago.com/contact": {
+    "ok": 1,
+    "len": 340990,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://cdiscount.com/search": {
+    "ok": 0,
+    "len": 152726,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://yahoo.com/products": {
+    "ok": 1,
+    "len": 1477447,
+    "tier": "curl",
+    "t": 2.4
+   },
+   "https://discord.com": {
+    "ok": 1,
+    "len": 162688,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://trivago.com/about": {
+    "ok": 1,
+    "len": 340982,
+    "tier": "curl",
+    "t": 0.8
+   },
+   "https://discord.com/": {
+    "ok": 1,
+    "len": 162712,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://wizzair.com/search": {
+    "ok": 0,
+    "len": 1806639,
+    "tier": "curl",
+    "t": 0.9
+   },
+   "https://temu.com/about": {
+    "ok": 1,
+    "len": 298325,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://cdiscount.com": {
+    "ok": 0,
+    "len": 14233,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://etsy.com/": {
+    "ok": 0,
+    "len": 779,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://facebook.com/en": {
+    "ok": 1,
+    "len": 388548,
+    "tier": "curl",
+    "t": 1.5
+   },
+   "https://yahoo.com/": {
+    "ok": 1,
+    "len": 499582,
+    "tier": "curl",
+    "t": 1.2
+   },
+   "https://transavia.com/": {
+    "ok": 1,
+    "len": 29116,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://outlook.com": {
+    "ok": 0,
+    "len": 14188,
+    "tier": "curl",
+    "t": 1.4
+   },
+   "https://southwest.com/en": {
+    "ok": 1,
+    "len": 1121564,
+    "tier": "curl",
+    "t": 1.4
+   },
+   "https://trustpilot.com/en": {
+    "ok": 0,
+    "len": 991,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://cdiscount.com/fr": {
+    "ok": 0,
+    "len": 152694,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://emirates.com/contact": {
+    "ok": 1,
+    "len": 676576,
+    "tier": "curl",
+    "t": 0.8
+   },
+   "https://linkedin.com/login": {
+    "ok": 1,
+    "len": 425335,
+    "tier": "curl",
+    "t": 0.8
+   },
+   "https://shein.com/contact": {
+    "ok": 0,
+    "len": 364135,
+    "tier": "curl",
+    "t": 1.4
+   },
+   "https://temu.com/": {
+    "ok": 1,
+    "len": 298325,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://netflix.com/products": {
+    "ok": 1,
+    "len": 23667,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://instagram.com/fr": {
+    "ok": 1,
+    "len": 621762,
+    "tier": "curl",
+    "t": 1.2
+   },
+   "https://zillow.com/fr": {
+    "ok": 0,
+    "len": 5784,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://immoweb.be/about": {
+    "ok": 0,
+    "len": 223047,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://laredoute.fr/about": {
+    "ok": 0,
+    "len": 651592,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://laredoute.fr/fr": {
+    "ok": 0,
+    "len": 651574,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://capterra.com/": {
+    "ok": 0,
+    "len": 5662,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://outlook.com/search": {
+    "ok": 0,
+    "len": 0,
+    "tier": "curl",
+    "t": 0.9
+   },
+   "https://glassdoor.com/contact": {
+    "ok": 0,
+    "len": 11885,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://www.cloudflare.com": {
+    "ok": 1,
+    "len": 1374963,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://www.g2.com": {
+    "ok": 0,
+    "len": 1883,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://www.zillow.com": {
+    "ok": 0,
+    "len": 5776,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://www.reddit.com": {
+    "ok": 1,
+    "len": 166949,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://www.pinterest.com": {
+    "ok": 1,
+    "len": 1328029,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://www.udemy.com": {
+    "ok": 1,
+    "len": 227987,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://www.coursera.org": {
+    "ok": 1,
+    "len": 789426,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://www.medium.com": {
+    "ok": 0,
+    "len": 5784,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://www.substack.com": {
+    "ok": 1,
+    "len": 113008,
+    "tier": "curl",
+    "t": 1.1
+   },
+   "https://www.notion.so": {
+    "ok": 1,
+    "len": 299109,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://www.leboncoin.fr": {
+    "ok": 1,
+    "len": 425358,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://www.laredoute.fr": {
+    "ok": 0,
+    "len": 651567,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://www.vinted.fr": {
+    "ok": 0,
+    "len": 9508,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://www.etsy.com": {
+    "ok": 0,
+    "len": 779,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://www.zalando.fr": {
+    "ok": 1,
+    "len": 557057,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://www.asos.com": {
+    "ok": 1,
+    "len": 363653,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://www.showroomprive.com": {
+    "ok": 1,
+    "len": 131764,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://www.fnac.com": {
+    "ok": 0,
+    "len": 770,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://www.darty.com": {
+    "ok": 0,
+    "len": 1046,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://www.cdiscount.com": {
+    "ok": 0,
+    "len": 14233,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://www.ebay.fr": {
+    "ok": 0,
+    "len": 1897,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://www.airbnb.fr": {
+    "ok": 1,
+    "len": 646396,
+    "tier": "curl",
+    "t": 1.0
+   },
+   "https://www.sony.com": {
+    "ok": 1,
+    "len": 83492,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://www.sephora.fr": {
+    "ok": 0,
+    "len": 512,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://www.leroymerlin.fr": {
+    "ok": 0,
+    "len": 774,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://www.castorama.fr": {
+    "ok": 1,
+    "len": 1251680,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://www.linkedin.com": {
+    "ok": 1,
+    "len": 142886,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://www.x.com": {
+    "ok": 1,
+    "len": 48977,
+    "tier": "curl",
+    "t": 0.9
+   },
+   "https://www.instagram.com": {
+    "ok": 1,
+    "len": 454693,
+    "tier": "curl",
+    "t": 0.9
+   },
+   "https://www.facebook.com": {
+    "ok": 1,
+    "len": 392858,
+    "tier": "curl",
+    "t": 1.7
+   },
+   "https://www.booking.com": {
+    "ok": 0,
+    "len": 8859,
+    "tier": "curl",
+    "t": 0.4
+   },
+   "https://www.tripadvisor.fr": {
+    "ok": 1,
+    "len": 335323,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://www.expedia.fr": {
+    "ok": 0,
+    "len": 246,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://www.skyscanner.fr": {
+    "ok": 0,
+    "len": 708,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://www.kayak.fr": {
+    "ok": 1,
+    "len": 1707669,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://www.momondo.fr": {
+    "ok": 1,
+    "len": 1422330,
+    "tier": "curl",
+    "t": 1.0
+   },
+   "https://www.opodo.fr": {
+    "ok": 1,
+    "len": 104302,
+    "tier": "curl",
+    "t": 0.6
+   },
+   "https://www.trivago.fr": {
+    "ok": 1,
+    "len": 340976,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://www.lastminute.com": {
+    "ok": 1,
+    "len": 836800,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://www.cheapflights.com": {
+    "ok": 1,
+    "len": 547398,
+    "tier": "curl",
+    "t": 0.9
+   },
+   "https://www.gov.uk": {
+    "ok": 1,
+    "len": 85520,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://www.homedepot.com": {
+    "ok": 0,
+    "len": 369,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://www.athletic.net": {
+    "ok": 0,
+    "len": 27261,
+    "tier": "curl",
+    "t": 0.7
+   },
+   "https://www.seatgeek.com": {
+    "ok": 0,
+    "len": 782,
+    "tier": "curl",
+    "t": 0.5
+   },
+   "https://anubis.techaro.lol": {
+    "ok": 0,
+    "len": 4116,
+    "tier": "curl",
+    "t": 0.9
+   },
+   "https://anubis.techaro.lol/docs": {
+    "ok": 0,
+    "len": 3493,
+    "tier": "curl",
+    "t": 0.9
+   }
+  },
+  "D": {
+   "https://booking.be/login": {
+    "ok": 0,
+    "len": 8864,
+    "tier": "httpx",
+    "t": 1.0
+   },
+   "https://netflix.com/login": {
+    "ok": 1,
+    "len": 1998302,
+    "tier": "httpx",
+    "t": 1.6
+   },
+   "https://shopify.com/about": {
+    "ok": 1,
+    "len": 444653,
+    "tier": "httpx",
+    "t": 1.0
+   },
+   "https://booking.com/en": {
+    "ok": 0,
+    "len": 8854,
+    "tier": "httpx",
+    "t": 1.2
+   },
+   "https://linkedin.com/about": {
+    "ok": 1,
+    "len": 21379,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://wix.com/search": {
+    "ok": 0,
+    "len": 3035,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://easyjet.com/contact": {
+    "ok": 1,
+    "len": 358565,
+    "tier": "httpx",
+    "t": 1.2
+   },
+   "https://glassdoor.com": {
+    "ok": 0,
+    "len": 11093,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://fastly.com/contact": {
+    "ok": 1,
+    "len": 134313,
+    "tier": "httpx",
+    "t": 1.1
+   },
+   "https://immoweb.be/": {
+    "ok": 1,
+    "len": 1864539,
+    "tier": "httpx",
+    "t": 1.1
+   },
+   "https://amazon.es": {
+    "ok": 0,
+    "len": 0,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://stripe.com/fr": {
+    "ok": 1,
+    "len": 447248,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://zoom.us/products": {
+    "ok": 0,
+    "len": 525870,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://shein.com/products": {
+    "ok": 0,
+    "len": 363648,
+    "tier": "httpx",
+    "t": 1.8
+   },
+   "https://rightmove.co.uk/products": {
+    "ok": 1,
+    "len": 139707,
+    "tier": "httpx",
+    "t": 1.0
+   },
+   "https://stripe.com": {
+    "ok": 1,
+    "len": 447248,
+    "tier": "httpx",
+    "t": 1.0
+   },
+   "https://indeed.com/about": {
+    "ok": 1,
+    "len": 221381,
+    "tier": "httpx",
+    "t": 1.1
+   },
+   "https://whatsapp.com/search": {
+    "ok": 0,
+    "len": 241828,
+    "tier": "httpx",
+    "t": 1.1
+   },
+   "https://jetblue.com/search": {
+    "ok": 0,
+    "len": 425,
+    "tier": "httpx",
+    "t": 1.2
+   },
+   "https://slack.com": {
+    "ok": 1,
+    "len": 249244,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://immoweb.be": {
+    "ok": 1,
+    "len": 1864539,
+    "tier": "httpx",
+    "t": 1.1
+   },
+   "https://booking.com/search": {
+    "ok": 0,
+    "len": 8864,
+    "tier": "httpx",
+    "t": 1.1
+   },
+   "https://cloudflare.com/login": {
+    "ok": 0,
+    "len": 5057,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://reddit.com/": {
+    "ok": 0,
+    "len": 8397,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://klm.com/fr": {
+    "ok": 0,
+    "len": 0,
+    "tier": "httpx-err",
+    "t": 15.6
+   },
+   "https://jetblue.com/en": {
+    "ok": 0,
+    "len": 420,
+    "tier": "httpx",
+    "t": 1.1
+   },
+   "https://ebay.fr/login": {
+    "ok": 0,
+    "len": 0,
+    "tier": "httpx",
+    "t": 1.1
+   },
+   "https://americanairlines.us/": {
+    "ok": 0,
+    "len": 114,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://instagram.com/login": {
+    "ok": 1,
+    "len": 621013,
+    "tier": "httpx",
+    "t": 1.2
+   },
+   "https://ebay.fr/en": {
+    "ok": 0,
+    "len": 0,
+    "tier": "httpx",
+    "t": 1.0
+   },
+   "https://laredoute.fr/en": {
+    "ok": 0,
+    "len": 653272,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://wix.com": {
+    "ok": 1,
+    "len": 2742294,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://fnac.com/about": {
+    "ok": 0,
+    "len": 767,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://amazon.fr/": {
+    "ok": 0,
+    "len": 0,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://rightmove.co.uk/login": {
+    "ok": 1,
+    "len": 139707,
+    "tier": "httpx",
+    "t": 1.0
+   },
+   "https://yahoo.com": {
+    "ok": 1,
+    "len": 441402,
+    "tier": "httpx",
+    "t": 1.5
+   },
+   "https://zendesk.com/contact": {
+    "ok": 1,
+    "len": 646475,
+    "tier": "httpx",
+    "t": 2.1
+   },
+   "https://united.com": {
+    "ok": 0,
+    "len": 0,
+    "tier": "httpx-err",
+    "t": 15.8
+   },
+   "https://trustpilot.com": {
+    "ok": 0,
+    "len": 991,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://twitter.com/": {
+    "ok": 1,
+    "len": 48611,
+    "tier": "httpx",
+    "t": 1.0
+   },
+   "https://laredoute.fr": {
+    "ok": 0,
+    "len": 653272,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://expedia.com/fr": {
+    "ok": 0,
+    "len": 246,
+    "tier": "httpx",
+    "t": 1.1
+   },
+   "https://zillow.com/products": {
+    "ok": 0,
+    "len": 437329,
+    "tier": "httpx",
+    "t": 2.0
+   },
+   "https://realtor.com/fr": {
+    "ok": 0,
+    "len": 559,
+    "tier": "httpx",
+    "t": 1.9
+   },
+   "https://darty.com/": {
+    "ok": 0,
+    "len": 70115,
+    "tier": "httpx",
+    "t": 1.0
+   },
+   "https://britishairways.com/": {
+    "ok": 0,
+    "len": 8999,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://cloudflare-dns.com/": {
+    "ok": 1,
+    "len": 229213,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://ryanair.com/en": {
+    "ok": 0,
+    "len": 4743,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://slack.com/contact": {
+    "ok": 1,
+    "len": 82304,
+    "tier": "httpx",
+    "t": 1.0
+   },
+   "https://airbnb.com/contact": {
+    "ok": 1,
+    "len": 336727,
+    "tier": "httpx",
+    "t": 3.1
+   },
+   "https://fastly.com": {
+    "ok": 1,
+    "len": 223654,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://southwest.com/login": {
+    "ok": 0,
+    "len": 9116,
+    "tier": "httpx",
+    "t": 2.1
+   },
+   "https://wix.com/products": {
+    "ok": 0,
+    "len": 3035,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://transavia.com": {
+    "ok": 0,
+    "len": 5663,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://ebay.de/search": {
+    "ok": 0,
+    "len": 0,
+    "tier": "httpx",
+    "t": 1.0
+   },
+   "https://booking.be/en": {
+    "ok": 0,
+    "len": 8859,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://darty.com/products": {
+    "ok": 0,
+    "len": 70116,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://reddit.com/products": {
+    "ok": 0,
+    "len": 8405,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://fnac.com/fr": {
+    "ok": 0,
+    "len": 767,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://telegram.org/about": {
+    "ok": 1,
+    "len": 19848,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://easyjet.com/en": {
+    "ok": 1,
+    "len": 358565,
+    "tier": "httpx",
+    "t": 1.0
+   },
+   "https://yahoo.com/fr": {
+    "ok": 1,
+    "len": 441103,
+    "tier": "httpx",
+    "t": 1.6
+   },
+   "https://akamai.com/": {
+    "ok": 0,
+    "len": 370,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://zoopla.co.uk/en": {
+    "ok": 0,
+    "len": 5005,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://pinterest.com/products": {
+    "ok": 1,
+    "len": 1463352,
+    "tier": "httpx",
+    "t": 1.7
+   },
+   "https://capterra.com/login": {
+    "ok": 0,
+    "len": 5662,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://reddit.com/search": {
+    "ok": 0,
+    "len": 8403,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://etsy.com/search": {
+    "ok": 0,
+    "len": 779,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://laredoute.fr/": {
+    "ok": 0,
+    "len": 653272,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://yahoo.com/login": {
+    "ok": 1,
+    "len": 56572,
+    "tier": "httpx",
+    "t": 1.4
+   },
+   "https://booking.be/about": {
+    "ok": 0,
+    "len": 8859,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://zoom.us": {
+    "ok": 1,
+    "len": 344015,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://jetblue.com/": {
+    "ok": 0,
+    "len": 418,
+    "tier": "httpx",
+    "t": 1.2
+   },
+   "https://trivago.com/contact": {
+    "ok": 1,
+    "len": 330505,
+    "tier": "httpx",
+    "t": 1.1
+   },
+   "https://cdiscount.com/search": {
+    "ok": 0,
+    "len": 152290,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://yahoo.com/products": {
+    "ok": 1,
+    "len": 1473710,
+    "tier": "httpx",
+    "t": 2.3
+   },
+   "https://discord.com": {
+    "ok": 1,
+    "len": 162581,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://trivago.com/about": {
+    "ok": 1,
+    "len": 338909,
+    "tier": "httpx",
+    "t": 1.2
+   },
+   "https://discord.com/": {
+    "ok": 1,
+    "len": 162581,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://wizzair.com/search": {
+    "ok": 0,
+    "len": 2519,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://temu.com/about": {
+    "ok": 0,
+    "len": 2902,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://cdiscount.com": {
+    "ok": 0,
+    "len": 13732,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://etsy.com/": {
+    "ok": 0,
+    "len": 779,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://facebook.com/en": {
+    "ok": 1,
+    "len": 376048,
+    "tier": "httpx",
+    "t": 1.7
+   },
+   "https://yahoo.com/": {
+    "ok": 1,
+    "len": 441352,
+    "tier": "httpx",
+    "t": 1.4
+   },
+   "https://transavia.com/": {
+    "ok": 0,
+    "len": 5663,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://outlook.com": {
+    "ok": 0,
+    "len": 14188,
+    "tier": "httpx",
+    "t": 1.4
+   },
+   "https://southwest.com/en": {
+    "ok": 1,
+    "len": 1121002,
+    "tier": "httpx",
+    "t": 1.6
+   },
+   "https://trustpilot.com/en": {
+    "ok": 0,
+    "len": 991,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://cdiscount.com/fr": {
+    "ok": 0,
+    "len": 152258,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://emirates.com/contact": {
+    "ok": 0,
+    "len": 0,
+    "tier": "httpx-err",
+    "t": 15.8
+   },
+   "https://linkedin.com/login": {
+    "ok": 1,
+    "len": 376218,
+    "tier": "httpx",
+    "t": 1.6
+   },
+   "https://shein.com/contact": {
+    "ok": 0,
+    "len": 363647,
+    "tier": "httpx",
+    "t": 1.9
+   },
+   "https://temu.com/": {
+    "ok": 0,
+    "len": 2889,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://netflix.com/products": {
+    "ok": 1,
+    "len": 23387,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://instagram.com/fr": {
+    "ok": 1,
+    "len": 620993,
+    "tier": "httpx",
+    "t": 1.1
+   },
+   "https://zillow.com/fr": {
+    "ok": 1,
+    "len": 661667,
+    "tier": "httpx",
+    "t": 1.6
+   },
+   "https://immoweb.be/about": {
+    "ok": 0,
+    "len": 223046,
+    "tier": "httpx",
+    "t": 1.1
+   },
+   "https://laredoute.fr/about": {
+    "ok": 0,
+    "len": 653272,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://laredoute.fr/fr": {
+    "ok": 0,
+    "len": 653272,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://capterra.com/": {
+    "ok": 0,
+    "len": 5662,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://outlook.com/search": {
+    "ok": 0,
+    "len": 0,
+    "tier": "httpx",
+    "t": 1.2
+   },
+   "https://glassdoor.com/contact": {
+    "ok": 0,
+    "len": 11119,
+    "tier": "httpx",
+    "t": 0.6
+   },
+   "https://www.cloudflare.com": {
+    "ok": 1,
+    "len": 1373435,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://www.g2.com": {
+    "ok": 0,
+    "len": 1880,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.zillow.com": {
+    "ok": 1,
+    "len": 490949,
+    "tier": "httpx",
+    "t": 1.0
+   },
+   "https://www.reddit.com": {
+    "ok": 0,
+    "len": 8397,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.pinterest.com": {
+    "ok": 1,
+    "len": 1422460,
+    "tier": "httpx",
+    "t": 1.0
+   },
+   "https://www.udemy.com": {
+    "ok": 0,
+    "len": 4993,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.coursera.org": {
+    "ok": 1,
+    "len": 788730,
+    "tier": "httpx",
+    "t": 1.0
+   },
+   "https://www.medium.com": {
+    "ok": 0,
+    "len": 5210,
+    "tier": "httpx",
+    "t": 0.6
+   },
+   "https://www.substack.com": {
+    "ok": 0,
+    "len": 4985,
+    "tier": "httpx",
+    "t": 0.6
+   },
+   "https://www.notion.so": {
+    "ok": 1,
+    "len": 299093,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://www.leboncoin.fr": {
+    "ok": 0,
+    "len": 774,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.laredoute.fr": {
+    "ok": 0,
+    "len": 653272,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://www.vinted.fr": {
+    "ok": 1,
+    "len": 1870349,
+    "tier": "httpx",
+    "t": 1.0
+   },
+   "https://www.etsy.com": {
+    "ok": 0,
+    "len": 779,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://www.zalando.fr": {
+    "ok": 0,
+    "len": 146950,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.asos.com": {
+    "ok": 0,
+    "len": 0,
+    "tier": "httpx-err",
+    "t": 15.6
+   },
+   "https://www.showroomprive.com": {
+    "ok": 1,
+    "len": 131133,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.fnac.com": {
+    "ok": 0,
+    "len": 65479,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.darty.com": {
+    "ok": 0,
+    "len": 70116,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.cdiscount.com": {
+    "ok": 0,
+    "len": 13732,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.ebay.fr": {
+    "ok": 0,
+    "len": 1739,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.airbnb.fr": {
+    "ok": 1,
+    "len": 603987,
+    "tier": "httpx",
+    "t": 1.3
+   },
+   "https://www.sony.com": {
+    "ok": 0,
+    "len": 183,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.sephora.fr": {
+    "ok": 0,
+    "len": 368,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.leroymerlin.fr": {
+    "ok": 0,
+    "len": 774,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.castorama.fr": {
+    "ok": 0,
+    "len": 15875,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.linkedin.com": {
+    "ok": 1,
+    "len": 142576,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://www.x.com": {
+    "ok": 1,
+    "len": 48612,
+    "tier": "httpx",
+    "t": 1.3
+   },
+   "https://www.instagram.com": {
+    "ok": 1,
+    "len": 403679,
+    "tier": "httpx",
+    "t": 1.0
+   },
+   "https://www.facebook.com": {
+    "ok": 1,
+    "len": 380228,
+    "tier": "httpx",
+    "t": 1.6
+   },
+   "https://www.booking.com": {
+    "ok": 0,
+    "len": 8859,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.tripadvisor.fr": {
+    "ok": 1,
+    "len": 335068,
+    "tier": "httpx",
+    "t": 1.0
+   },
+   "https://www.expedia.fr": {
+    "ok": 0,
+    "len": 246,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.skyscanner.fr": {
+    "ok": 1,
+    "len": 307073,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://www.kayak.fr": {
+    "ok": 1,
+    "len": 1692979,
+    "tier": "httpx",
+    "t": 1.1
+   },
+   "https://www.momondo.fr": {
+    "ok": 1,
+    "len": 1411659,
+    "tier": "httpx",
+    "t": 1.2
+   },
+   "https://www.opodo.fr": {
+    "ok": 1,
+    "len": 104007,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://www.trivago.fr": {
+    "ok": 1,
+    "len": 338799,
+    "tier": "httpx",
+    "t": 0.9
+   },
+   "https://www.lastminute.com": {
+    "ok": 0,
+    "len": 5013,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.cheapflights.com": {
+    "ok": 1,
+    "len": 547277,
+    "tier": "httpx",
+    "t": 1.1
+   },
+   "https://www.gov.uk": {
+    "ok": 1,
+    "len": 85514,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://www.homedepot.com": {
+    "ok": 0,
+    "len": 369,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.athletic.net": {
+    "ok": 0,
+    "len": 4981,
+    "tier": "httpx",
+    "t": 0.7
+   },
+   "https://www.seatgeek.com": {
+    "ok": 0,
+    "len": 780,
+    "tier": "httpx",
+    "t": 0.8
+   },
+   "https://anubis.techaro.lol": {
+    "ok": 0,
+    "len": 8140,
+    "tier": "httpx",
+    "t": 1.1
+   },
+   "https://anubis.techaro.lol/docs": {
+    "ok": 0,
+    "len": 7517,
+    "tier": "httpx",
+    "t": 1.1
+   }
+  }
+ }
+}

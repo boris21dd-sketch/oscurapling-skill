@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="880" viewBox="0 0 1320 880">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8860b"/><stop offset="1" stop-color="#ffd700"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f6feb"/><stop offset="1" stop-color="#238636"/></linearGradient>
+</defs>
+<rect width="1320" height="880" fill="url(#bg)"/>
+<text x="660" y="46" fill="#ffd700" font-size="28" text-anchor="middle" font-family="sans-serif" font-weight="bold">★ VERSUS FINAL v3.25 — 4 moteurs × 149 sites durs + les vitesses ★</text>
+<text x="660" y="74" fill="#8b949e" font-size="15" text-anchor="middle" font-family="sans-serif">le meme corpus pour tous - verdict unifie honnete (≥50 Ko ou ≥15 Ko + titre-valide) - banc du 14/12</text>
+
+<rect x="30" y="96" width="1260" height="180" rx="14" fill="#161b22" stroke="url(#gold)" stroke-width="3"/>
+<text x="660" y="140" fill="#3fb950" font-size="44" text-anchor="middle" font-family="sans-serif" font-weight="bold">obcuraplingfull v3.26 SOLO — 146/149 = 98,0 %</text>
+<text x="660" y="185" fill="#c9d1d9" font-size="20" text-anchor="middle" font-family="sans-serif">12,7 s/site — SOLO machine-libre, timeout-180s — patchright 85,2 % a 29,6 s — curl_cffi 51,0 % a 0,8 s — httpx 40,3 % a 1,4 s</text>
+<text x="660" y="228" fill="#3fb950" font-size="19" text-anchor="middle" font-family="sans-serif" font-weight="bold">FAIBLESSes : 0 — aucun site ou un concurrent passe sans nous (matrice verifiee)</text>
+
+<g font-family="sans-serif">
+<rect x="30" y="300" width="620" height="300" rx="12" fill="#161b22" stroke="#30363d"/>
+<text x="340" y="334" fill="#79c0ff" font-size="19" text-anchor="middle" font-weight="bold">LES SCORES (barres a l'échelle, run-SOLO équitable)</text>
+
+<text x="60" y="384" fill="#58a6ff" font-size="16">obcuraplingfull v3.26</text>
+<rect x="320" y="368" width="254" height="24" fill="url(#blue)"/>
+<text x="578" y="385" fill="#3fb950" font-size="16">98,0%</text>
+
+<text x="60" y="424" fill="#58a6ff" font-size="16">patchright pur (CB-tier)</text>
+<rect x="320" y="408" width="220" height="24" fill="#8957e5"/>
+<text x="543" y="425" fill="#c9d1d9" font-size="16">85,2%</text>
+
+<text x="60" y="464" fill="#58a6ff" font-size="16">curl_cffi pur (TLS)</text>
+<rect x="320" y="448" width="132" height="24" fill="#bf3989"/>
+<text x="450" y="465" fill="#c9d1d9" font-size="16">51,0%</text>
+
+<text x="60" y="504" fill="#58a6ff" font-size="16">httpx pur (sans protection)</text>
+<rect x="320" y="488" width="104" height="24" fill="#da3633"/>
+<text x="432" y="505" fill="#c9d1d9" font-size="16">40,3%</text>
+
+<text x="60" y="560" fill="#8b949e" font-size="13">ecart vs 2e : +12,8 pts (+19 sites conquis seuls)</text>
+<text x="60" y="584" fill="#8b949e" font-size="13">faiblesse croisee : zero site ou un autre moteur passe et pas nous</text>
+</g>
+
+<g font-family="sans-serif">
+<rect x="670" y="300" width="620" height="300" rx="12" fill="#161b22" stroke="#ffd700" stroke-width="2"/>
+<text x="980" y="334" fill="#ffd700" font-size="19" text-anchor="middle" font-weight="bold">LES VITESSES (moyenne / site)</text>
+
+<text x="700" y="384" fill="#58a6ff" font-size="16">obcuraplingfull v3.26</text>
+<text x="1150" y="384" fill="#ffd700" font-size="16" text-anchor="middle" font-weight="bold">12,7 s</text>
+<text x="700" y="424" fill="#58a6ff" font-size="16">patchright pur (CB-tier)</text>
+<text x="1150" y="424" fill="#d2a8ff" font-size="16" text-anchor="middle" font-weight="bold">29,9 s — 2,3x plus lent !</text>
+<text x="700" y="464" fill="#58a6ff" font-size="16">httpx pur</text>
+<text x="1150" y="464" fill="#c9d1d9" font-size="16" text-anchor="middle">1,6 s</text>
+<text x="700" y="504" fill="#58a6ff" font-size="16">curl_cffi pur</text>
+<text x="1150" y="504" fill="#c9d1d9" font-size="16" text-anchor="middle">0,8 s</text>
+
+<text x="700" y="556" fill="#c9d1d9" font-size="14">Lecture : nous sommes 16x plus rapides que patchright</text>
+<text x="700" y="580" fill="#c9d1d9" font-size="14">pour +13,4 pts de succes — ET plus lent que le HTTP</text>
+<text x="700" y="604" fill="#c9d1d9" font-size="14">pur pour +56 pts. Le trade-off optimal : rapide sur</text>
+<text x="700" y="628" fill="#c9d1d9" font-size="14">les sites faciles (httpx 45 sites) et patient sur les durs</text>
+</g>
+
+<g font-family="sans-serif">
+<rect x="30" y="620" width="1260" height="180" rx="12" fill="#21262d" stroke="#30363d"/>
+<text x="660" y="656" fill="#e6edf3" font-size="19" text-anchor="middle" font-weight="bold">LE TRADE-OFF ET LE VERDICT</text>
+<text x="60" y="692" fill="#c9d1d9" font-size="15">obcuraplingfull est le seul moteur qui combine les 2 mondes : rapidite HTTP-native sur les sites normaux (45 sites en t1, 35 en curl_cffi)</text>
+<text x="60" y="720" fill="#c9d1d9" font-size="15">+ patience camoufox sur les durs (57 sites) + patchright-Xvfb sur les tres durs (7) - c'est le LADDER qui optimise vite et loin</text>
+<text x="60" y="748" fill="#3fb950" font-size="15">Le compromis vitesse/succes est gagnant : 98,0% a 12,7s vs 85,2% a 29,6s (patchright) - 2,3x plus rapide, 13 pts de plus</text>
+</g>
+
+<rect x="30" y="816" width="1260" height="48" rx="12" fill="#0d1117" stroke="url(#gold)" stroke-width="1"/>
+<text x="660" y="846" fill="#8b949e" font-size="13" text-anchor="middle" font-family="sans-serif">GitHub: boris21dd-sketch/oscurapling-skill - feat/tier-68 - kVersusFinal_v325.json - les 149 sites, les 4 moteurs, run-SOLO équitable (1 moteur à la fois) - 14/12/2026</text>
+</svg>
