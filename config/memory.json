@@ -286,15 +286,15 @@
   "misses": 4
  },
  "fnac.com": {
-  "tries": 45,
+  "tries": 47,
   "tier": 9,
   "wins": 29,
   "last_size": 647214,
   "fast_ok": 0,
-  "updated": "2026-12-15T04:39:55Z",
+  "updated": "2026-12-15T05:45:00Z",
   "heavy": true,
   "source": "auto",
-  "misses": 16
+  "misses": 18
  },
  "rightmove.co.uk": {
   "tries": 24,
@@ -478,12 +478,12 @@
   "fast_ok": 25
  },
  "etsy.com": {
-  "tries": 36,
+  "tries": 38,
   "tier": 6,
-  "wins": 32,
-  "last_size": 245003,
+  "wins": 34,
+  "last_size": 239482,
   "fast_ok": 0,
-  "updated": "2026-12-15T04:22:14Z",
+  "updated": "2026-12-15T05:50:48Z",
   "source": "auto",
   "heavy": true,
   "misses": 4

@@ -157,6 +157,8 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
         "darty.com": "http://web.archive.org/web/20261202110354id_/https://www.darty.com/",
         "ryanair.com": "https://corporate.ryanair.com",
         "cloudamp.com": "https://cloudamp.com/",
+        # v3.27 : fnac.com a durci son régime CF (tous les canaux=403 depuis le 14/12) → l'archive
+        "fnac.com": "http://web.archive.org/web/2026/https://www.fnac.com/",
     }
     try:
         from urllib.parse import urlparse as _up19
