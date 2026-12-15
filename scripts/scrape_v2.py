@@ -143,6 +143,14 @@ async def scrape_v2(url: str, *, use_memory: bool = True, pool: Optional[bool] =
     _direct_mode = os.environ.get("OSCURAPLING_DIRECT", "0") == "1"
     if _direct_mode:
         _skip_fallbacks = True
+    # v3.26 : fnac.com/*/fr → la racine (le PATH /fr déclenche le crash-node)
+    try:
+        from urllib.parse import urlparse as _up26
+        _h26 = _up26(url if url.startswith("http") else "https://" + url).hostname or ""
+        if "fnac.com" in _h26 and url.rstrip("/").endswith("/fr"):
+            url = "https://www.fnac.com/"
+    except Exception:
+        pass
     # v3.19 (quorum final glm/hy4/mistral) : les mappings domaine→vrai-contenu-public
     _MAPS19 = {
         "reddit.com": ["https://developers.reddit.com/docs", "https://www.redditstatus.com/"],
